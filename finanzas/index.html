@@ -191,6 +191,7 @@ td.m{text-transform:capitalize}
       <div class="panel" id="pace"></div>
       <div class="panel" id="goal"></div>
       <div class="panel" id="card"></div>
+      <div class="panel" id="savefor" hidden></div>
     </div>
     <div class="stack">
       <div class="panel"><h2>En qué gastas</h2><p class="sub" id="cat-sub"></p><div class="catwrap"><div class="donut"><svg id="d1" role="img" aria-label="Gastos por categoría"></svg></div><ul class="cats" id="cats-top"></ul></div><button class="link" data-go="graficos">Ver todos los gráficos →</button></div>
@@ -279,9 +280,13 @@ td.m{text-transform:capitalize}
   <form class="sheet" id="dsf" role="dialog" aria-modal="true" aria-labelledby="ds-title" novalidate>
     <h2 id="ds-title">Nueva deuda</h2>
     <input class="field" id="ds-name" maxlength="40" placeholder="¿A quién o qué debes? (ej. Préstamo de mamá)" aria-label="Nombre de la deuda">
-    <p class="lbl">Monto total que debes</p>
-    <label class="money" style="margin-top:0"><span>S/</span><input id="ds-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto total"></label>
-    <div class="row" style="margin:0 0 6px;gap:16px;align-items:flex-start"><label class="lbl">Cuota mensual (opcional)<br><input class="field" id="ds-q" inputmode="decimal" style="width:9em;margin:6px 0 0"></label><label class="lbl">Día de pago (opcional)<br><input class="field" id="ds-dd" type="number" min="1" max="31" inputmode="numeric" style="width:6em;margin:6px 0 0"></label></div>
+    <p class="lbl">Moneda de la deuda</p>
+    <div class="seg" id="ds-cur" style="margin-bottom:10px"><button type="button" data-cur="PEN">S/ Soles</button><button type="button" data-cur="USD">US$ Dólares</button><button type="button" data-cur="EUR">€ Euros</button></div>
+    <p class="lbl" style="margin-top:8px">Monto total que debes</p>
+    <label class="money" style="margin-top:0"><span id="ds-sym">S/</span><input id="ds-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto total"></label>
+    <div id="ds-fxrow"><label class="lbl">Tipo de cambio de hoy (opcional): S/ por 1 <span id="ds-fxname">US$</span><br><input class="field" id="ds-fx" inputmode="decimal" placeholder="ej. 3.70" style="width:9em;margin:6px 0 0"></label><p class="sub" style="font-size:13px;margin:-4px 0 12px">Sirve para sumar esta deuda a tu total en soles. Puedes cambiarlo cuando quieras.</p></div>
+    <div class="row" style="margin:0 0 6px;gap:16px;align-items:flex-start"><label class="lbl">Fecha límite de pago (opcional)<br><input class="field" id="ds-due" type="date" style="width:11em;margin:6px 0 0"></label><label class="lbl">Cuota mensual (opcional)<br><input class="field" id="ds-q" inputmode="decimal" style="width:9em;margin:6px 0 0"></label></div>
+    <p class="sub" id="ds-hint" style="font-size:14px;margin:0 0 8px"></p>
     <p class="err" id="ds-err" aria-live="polite"></p>
     <div class="row"><button type="button" class="b-del sp" id="ds-del">Eliminar</button><span class="sp" id="ds-sp"></span><button type="button" class="btn b-ghost" data-close>Cancelar</button><button type="submit" class="btn b-ok">Guardar</button></div>
   </form>
@@ -291,9 +296,10 @@ td.m{text-transform:capitalize}
   <form class="sheet" id="psf" role="dialog" aria-modal="true" aria-labelledby="ps-title" novalidate>
     <h2 id="ps-title">Registrar pago</h2>
     <p class="sub" id="ps-sub"></p>
-    <label class="money"><span>S/</span><input id="ps-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto pagado"></label>
+    <label class="money"><span id="ps-sym">S/</span><input id="ps-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto pagado"></label>
     <p class="err" id="ps-err" aria-live="polite"></p>
     <div class="chips"><button type="button" id="ps-fill"></button></div>
+    <div id="ps-fxrow"><label class="lbl">Tipo de cambio que pagaste: S/ por 1 <span id="ps-fxname">US$</span><br><input class="field" id="ps-fx" inputmode="decimal" placeholder="ej. 3.70" style="width:9em;margin:6px 0 0"></label></div>
     <input class="field" id="ps-date" type="date" aria-label="Fecha del pago">
     <p class="sub" id="ps-note" style="font-size:14px"></p>
     <div class="row"><button type="button" class="b-del sp" id="ps-del">Eliminar</button><span class="sp" id="ps-sp"></span><button type="button" class="btn b-ghost" data-close>Cancelar</button><button type="submit" class="btn b-ok">Guardar pago</button></div>
@@ -326,16 +332,33 @@ const parseAmt = v => { const n = parseFloat(String(v).replace(/\s/g, '').replac
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 const VIEWS = ['resumen', 'movimientos', 'graficos', 'deuda', 'historial'];
-const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), pago: ls.get('fin.pago', 0), linea: ls.get('fin.linea', 0), tea: ls.get('fin.tea', 0), debts: ls.get('fin.debts', []), pays: ls.get('fin.pays', []), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
+const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), pago: ls.get('fin.pago', 0), linea: ls.get('fin.linea', 0), tea: ls.get('fin.tea', 0), debts: ls.get('fin.debts', []), fx: ls.get('fin.fx', {}), pays: ls.get('fin.pays', []), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
 let DEMO = null;
 const cut = k => Math.min(S.corte, dim(k));
 const per = t => t.p === 'tc' && S.corte && +t.f.slice(8) > cut(mk(t.f)) ? addM(mk(t.f), 1) : mk(t.f);
 const due = k => { const m = S.pago > S.corte ? k : addM(k, 1); return m + '-' + pad(Math.min(S.pago, dim(m))); };
 const dShort = f => +f.slice(8) + ' ' + MESES[+f.slice(5, 7) - 1].slice(0, 3);
 const isDemo = () => S.ready && !S.txs.length && !S.debts.length && !S.pays.length && !S.noDemo;
-const payTx = () => S.pays.filter(p => p.did !== 'tc').map(p => { const d = S.debts.find(x => x.id === p.did); return d && { id: 'pay:' + p.id, t: 'g', a: p.a, c: 'Deudas', d: 'Pago de ' + d.n, f: p.f, p: '', ts: p.ts, pay: p.id }; }).filter(Boolean);
+const payTx = () => S.pays.filter(p => p.did !== 'tc').map(p => { const d = S.debts.find(x => x.id === p.did); return d && { id: 'pay:' + p.id, t: 'g', a: Math.round(p.a * (d.cur === 'PEN' ? 1 : p.fx || S.fx[d.cur] || 0) * 100) / 100, c: 'Deudas', d: 'Pago de ' + d.n, f: p.f, p: '', ts: p.ts, pay: p.id }; }).filter(x => x && x.a > 0);
 const txs = () => isDemo() ? (DEMO ||= makeDemo()) : S.txs.concat(payTx());
 const CC = { Comida: '#d62839', Transporte: '#2f7fd1', Casa: '#127a5a', Servicios: '#d97706', Salud: '#0891b2', Ocio: '#7c3aed', Compras: '#db2777', 'Educación': '#65a30d', Otros: '#8a94a6', Deudas: '#5b6b85' };
+const CUR = { PEN: 'S/', USD: 'US$', EUR: '€' };
+const curOf = c => CUR[c] ? c : 'PEN';
+const fmtC = (n, c) => curOf(c) === 'PEN' ? money(n) : (n < 0 ? '-' : '') + CUR[c] + ' ' + Math.abs(n).toLocaleString('es-PE', { minimumFractionDigits: Math.abs(n % 1) < 0.005 ? 0 : 2, maximumFractionDigits: 2 });
+const toPEN = (n, c) => curOf(c) === 'PEN' ? n : S.fx[c] > 0 ? n * S.fx[c] : null;
+const dLong = f => dShort(f) + (f.slice(0, 4) !== today().slice(0, 4) ? ' ' + f.slice(0, 4) : '');
+function plan(left, dueF) {
+  const days = dayDiff(today(), dueF); if (days < 0) return { days, late: true };
+  const weeks = Math.max(1, Math.ceil(days / 7)), months = Math.max(1, Math.ceil(days / 30.44));
+  return { days, weeks, months, perWeek: left / weeks, perMonth: left / months };
+}
+function planText(d, left) {
+  const c = d.cur, pl = plan(left, d.due), pen = v => { const x = toPEN(v, c); return c !== 'PEN' && x != null ? ' (≈ ' + money(Math.ceil(x)) + ')' : ''; };
+  if (pl.late) return { late: true, t: 'Venció el ' + dLong(d.due) + '. Te faltan ' + fmtC(left, c) + pen(left) + '.' };
+  const when = pl.days ? 'Vence el ' + dLong(d.due) + ' (faltan ' + pl.days + ' día' + (pl.days > 1 ? 's' : '') + ').' : 'Vence hoy.';
+  const up = v => Math.ceil(v * 10) / 10;
+  return { late: pl.days <= 7, t: when + (pl.days ? ' Para llegar, junta ' + fmtC(up(pl.perMonth), c) + pen(pl.perMonth) + (pl.months > 1 ? ' al mes durante ' + pl.months + ' meses' : ' de aquí a esa fecha') + ' o ' + fmtC(up(pl.perWeek), c) + ' por semana.' : '') };
+}
 const ccol = n => CC[n] || '#8a94a6';
 const rid = c => c + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const dayDiff = (a, b) => Math.round((new Date(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8)) - new Date(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8))) / 864e5);
@@ -376,7 +399,7 @@ function makeDemo() {
 
 /* ---------- storage: per-person cloud store, or this browser ---------- */
 let col = null;
-const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); ls.set('fin.pago', S.pago); ls.set('fin.linea', S.linea); ls.set('fin.tea', S.tea); ls.set('fin.debts', S.debts); ls.set('fin.pays', S.pays); };
+const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); ls.set('fin.pago', S.pago); ls.set('fin.linea', S.linea); ls.set('fin.tea', S.tea); ls.set('fin.debts', S.debts); ls.set('fin.fx', S.fx); ls.set('fin.pays', S.pays); };
 const valid = v => v && (v.t === 'g' || v.t === 'i') && isFinite(+v.a) && +v.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.f);
 const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, p: v.p === 'tc' ? 'tc' : '', ts: +v.ts || 0 });
 async function initStore() {
@@ -390,12 +413,12 @@ async function initStore() {
     const timer = setTimeout(() => { if (!S.ready) { S.ready = true; toast('No pudimos conectar con tu guardado. Mostramos lo de este dispositivo.'); render(); } }, 10000);
     col.onSnapshot(snap => {
       clearTimeout(timer);
-      const list = [], debts = [], pays = []; let m = 0, c = 0, pg = 0, lin = 0, te = 0;
-      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); pg = Math.min(31, Math.max(0, Math.round(+v.pago || 0))); lin = Math.max(0, +v.linea || 0); te = Math.min(500, Math.max(0, +v.tea || 0)); }
-        else if (v.k === 'deuda') { if (v.n && +v.a > 0) debts.push({ id: d.id, n: String(v.n).slice(0, 40), a: +v.a, q: Math.max(0, +v.q || 0), dd: Math.min(31, Math.max(0, Math.round(+v.dd || 0))), ts: +v.ts || 0 }); }
-        else if (v.k === 'pago') { if (+v.a > 0 && typeof v.did === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.f)) pays.push({ id: d.id, did: v.did, a: +v.a, f: v.f, ts: +v.ts || 0 }); }
+      const list = [], debts = [], pays = []; let m = 0, c = 0, pg = 0, lin = 0, te = 0, fx = {};
+      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); pg = Math.min(31, Math.max(0, Math.round(+v.pago || 0))); lin = Math.max(0, +v.linea || 0); te = Math.min(500, Math.max(0, +v.tea || 0)); const f0 = v.fx || {}; for (const k of ['USD', 'EUR']) if (+f0[k] > 0) fx[k] = +f0[k]; }
+        else if (v.k === 'deuda') { if (v.n && +v.a > 0) debts.push({ id: d.id, n: String(v.n).slice(0, 40), a: +v.a, q: Math.max(0, +v.q || 0), dd: Math.min(31, Math.max(0, Math.round(+v.dd || 0))), cur: curOf(v.cur), due: /^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : '', ts: +v.ts || 0 }); }
+        else if (v.k === 'pago') { if (+v.a > 0 && typeof v.did === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.f)) pays.push({ id: d.id, did: v.did, a: +v.a, f: v.f, fx: +v.fx > 0 ? +v.fx : 0, ts: +v.ts || 0 }); }
         else if (valid(v)) list.push(norm(d.id, v)); }
-      S.txs = list; S.debts = debts; S.pays = pays; S.meta = m; S.corte = c; S.pago = pg; S.linea = lin; S.tea = te; S.ready = true; S.cloud = true; cache(); render();
+      S.txs = list; S.debts = debts; S.pays = pays; S.meta = m; S.corte = c; S.pago = pg; S.linea = lin; S.tea = te; S.fx = fx; S.ready = true; S.cloud = true; cache(); render();
     }, e => { clearTimeout(timer); col = null; S.ready = true; S.cloud = false; toast('Se perdió la conexión con tu guardado; los cambios quedan en este dispositivo.'); render(); });
   } catch (e) { local(); }
 }
@@ -411,7 +434,7 @@ async function del(kind, id) {
 }
 const putTx = tx => put('txs', tx), delTx = id => del('txs', id);
 async function putSettings(patch) {
-  const v = { meta: S.meta, corte: S.corte, pago: S.pago, linea: S.linea, tea: S.tea, ...patch };
+  const v = { meta: S.meta, corte: S.corte, pago: S.pago, linea: S.linea, tea: S.tea, fx: S.fx, ...patch };
   if (col) { try { await col.doc('ajustes').set(v); } catch (e) { failed(e); } return; }
   Object.assign(S, v); cache(); render();
 }
@@ -516,6 +539,9 @@ function renderResumen(k, cur, M, disp) {
     }
     c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub" style="margin:0">Ciclo del ${dShort(start)} al ${dShort(end)}</p><p class="big">${esc(money(tot))}</p><p class="sub" style="margin:0">${list.length} consumo${list.length === 1 ? '' : 's'} con tarjeta en este ciclo. ${esc(st)}</p>${next}<button class="link" data-act="corte">Corte: día ${S.corte}${S.pago ? ' · Pago: día ' + S.pago : ''} · Cambiar</button><button class="link" data-go="deuda" style="margin-left:18px">Ver mi deuda →</button>`;
   }
+  const up = S.debts.map(d => ({ ...d, left: debtLeft(d) })).filter(d => d.due && d.left > 0.004).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 3);
+  const sf = $('#savefor'); sf.hidden = !up.length;
+  if (up.length) sf.innerHTML = `<h2>Por juntar para tus deudas</h2>` + up.map(d => { const pl = plan(d.left, d.due), x = toPEN(pl.perMonth || d.left, d.cur); return `<div class="kv"><span>${esc(d.n)}<small${pl.late ? ' class="late"' : ''}>${pl.late ? 'Venció el ' + dLong(d.due) : 'Vence el ' + dLong(d.due) + ' · faltan ' + pl.days + ' días'}</small></span><b class="amt">${pl.late ? esc(fmtC(d.left, d.cur)) : esc(fmtC(Math.ceil(pl.perMonth * 10) / 10, d.cur)) + (pl.months > 1 ? '/mes' : '')}${d.cur !== 'PEN' && x != null ? `<small>≈ ${esc(money(Math.ceil(x)))}</small>` : ''}</b></div>`; }).join('') + `<button class="link" data-go="deuda">Ver mis deudas →</button>`;
   const tI = cur.i, lim = tI - M;
   $('#h-c0').textContent = !cur.g ? 'Así va tu mes' : k === ck ? (M && tI ? `Llevas ${m0(cur.g)} gastados de ${m0(Math.max(0, lim))} que puedes gastar sin tocar tu meta` : `Llevas ${m0(cur.g)} gastados${tI ? ' de ' + m0(tI) + ' que recibiste' : ''}`) : `En ${MESES[+k.slice(5) - 1]} gastaste ${m0(cur.g)}${tI ? ' de ' + m0(tI) + ' que recibiste' : ''}`;
   $('#k-c0').innerHTML = '<span style="--c:var(--exp)">Gasto acumulado</span>' + (tI ? '<span style="--c:var(--inc)">Ingresos</span>' : '') + (M && tI ? '<span style="--c:var(--sav)">Límite para cumplir tu meta</span>' : '');
@@ -679,10 +705,14 @@ function payBox(cs) {
 }
 const debtLeft = d => Math.max(0, d.a - S.pays.filter(p => p.did === d.id).reduce((a, p) => a + p.a, 0));
 function renderDebt() {
-  const cs = cardState(), others = S.debts.map(d => ({ ...d, left: debtLeft(d) })), oth = others.reduce((a, d) => a + d.left, 0), tot = cs.owed + oth;
-  $('#h-debt').textContent = tot > 0.004 ? 'Debes ' + money(tot) + ' en total' : 'No tienes deudas pendientes';
-  const parts = [cs.owed > 0.004 ? money(cs.owed) + ' en tu tarjeta de crédito' : '', oth > 0.004 ? money(oth) + ' en otras deudas' : ''].filter(Boolean);
-  $('#debt-sub').textContent = parts.length ? parts.join(' y ') + '.' : 'Registra tus préstamos o deudas y aquí verás cuánto te falta pagar.';
+  const cs = cardState(), others = S.debts.map(d => ({ ...d, left: debtLeft(d) })).sort((a, b) => (a.left > 0.004 ? 0 : 1) - (b.left > 0.004 ? 0 : 1) || (a.due || '9') .localeCompare(b.due || '9'));
+  let pen = cs.owed; const raw = {}, conv = [];
+  for (const d of others) if (d.left > 0.004) { const x = toPEN(d.left, d.cur); if (d.cur === 'PEN') pen += d.left; else if (x != null) { pen += x; conv.push(fmtC(d.left, d.cur) + ' a S/ ' + S.fx[d.cur].toFixed(2) + ' por ' + CUR[d.cur]); } else raw[d.cur] = (raw[d.cur] || 0) + d.left; }
+  const heads = [pen > 0.004 ? money(pen) : '', ...Object.entries(raw).map(([c, v]) => fmtC(v, c))].filter(Boolean);
+  $('#h-debt').textContent = heads.length ? 'Debes ' + heads.join(' y ') + ' en total' : 'No tienes deudas pendientes';
+  const oth = others.filter(d => d.left > 0.004);
+  const parts = [cs.owed > 0.004 ? money(cs.owed) + ' en tu tarjeta de crédito' : '', oth.length ? oth.length + (oth.length > 1 ? ' deudas más' : ' deuda más') : ''].filter(Boolean);
+  $('#debt-sub').textContent = parts.length ? parts.join(' y ') + '.' + (conv.length ? ' Convertido: ' + conv.join(', ') + '.' : '') + (Object.keys(raw).length ? ' Agrega el tipo de cambio en la deuda para sumarla en soles.' : '') : 'Registra tus préstamos o deudas y aquí verás cuánto te falta pagar.';
   const tp = $('#tc-panel');
   if (!S.corte) tp.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub">Indica el día de corte y de pago de tu tarjeta para seguir su deuda y no olvidar la fecha de pago.</p><button class="btn b-ok" data-act="corte">Configurar mi tarjeta</button>`;
   else {
@@ -697,14 +727,15 @@ function renderDebt() {
     tp.innerHTML = h;
   }
   $('#debt-list').innerHTML = others.length ? others.map(d => {
-    const paid = d.a - d.left, pc = Math.min(100, paid / d.a * 100);
-    const info = ['Pagaste ' + money(paid) + ' de ' + money(d.a)];
-    if (d.q) info.push('cuota ' + money(d.q) + (d.left > 0.004 ? ' · faltan unas ' + Math.ceil(d.left / d.q - 0.001) + ' cuotas' : ''));
-    if (d.dd) info.push('paga el día ' + d.dd);
-    return `<div class="debt"><div class="row" style="margin:0"><strong class="sp">${esc(d.n)}</strong><b class="amt">${d.left > 0.004 ? esc(money(d.left)) : 'Pagada'}</b></div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div><p class="sub" style="margin:0">${esc(info.join(' · '))}</p><div class="row" style="margin-top:4px">${d.left > 0.004 ? `<button class="btn b-ghost" data-pay="${esc(d.id)}">Registrar pago</button>` : ''}<button class="link" data-edit-debt="${esc(d.id)}">Editar</button></div></div>`;
+    const paid = d.a - d.left, pc = Math.min(100, paid / d.a * 100), c = d.cur, x = toPEN(d.left, c);
+    const info = ['Pagaste ' + fmtC(paid, c) + ' de ' + fmtC(d.a, c)];
+    if (d.q) info.push('cuota ' + fmtC(d.q, c) + (d.left > 0.004 ? ' · faltan unas ' + Math.ceil(d.left / d.q - 0.001) + ' cuotas' : ''));
+    if (d.dd && !d.due) info.push('paga el día ' + d.dd);
+    const pt = d.due && d.left > 0.004 ? planText(d, d.left) : null;
+    return `<div class="debt"><div class="row" style="margin:0"><strong class="sp">${esc(d.n)}</strong><b class="amt">${d.left > 0.004 ? esc(fmtC(d.left, c)) : 'Pagada'}${c !== 'PEN' && x != null && d.left > 0.004 ? `<small style="display:block;font-weight:400;color:var(--mute);font-size:13px;text-align:right">≈ ${esc(money(Math.round(x)))}</small>` : ''}</b></div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div><p class="sub" style="margin:0">${esc(info.join(' · '))}</p>${pt ? `<div class="box${pt.late ? '' : ' ok'}" style="margin-top:10px"><span class="${pt.late && plan(d.left, d.due).late ? 'late' : ''}">${esc(pt.t)}</span></div>` : ''}<div class="row" style="margin-top:4px">${d.left > 0.004 ? `<button class="btn b-ghost" data-pay="${esc(d.id)}">Registrar pago</button>` : ''}<button class="link" data-edit-debt="${esc(d.id)}">Editar</button></div></div>`;
   }).join('') : '<p class="sub" style="margin:0">¿Tienes un préstamo o le debes dinero a alguien? Agrégalo para ver cuánto te falta pagar. Sus pagos se cuentan como gasto del mes.</p>';
   const pl = S.pays.slice().sort((a, b) => a.f < b.f ? 1 : a.f > b.f ? -1 : b.ts - a.ts);
-  $('#pay-list').innerHTML = pl.length ? pl.map(p => { const d = p.did === 'tc' ? null : S.debts.find(x => x.id === p.did); return `<button class="tx i" data-pid="${esc(p.id)}"><span class="av" aria-hidden="true">${p.did === 'tc' ? 'T' : 'D'}</span><span><strong>${esc(p.did === 'tc' ? 'Tarjeta de crédito' : d ? d.n : 'Deuda eliminada')}</strong><small>${esc(dayLabel(p.f))}</small></span><span class="amt">${esc(money(p.a))}</span></button>`; }).join('') : '<p class="sub" style="margin:0">Aún no registras pagos.</p>';
+  $('#pay-list').innerHTML = pl.length ? pl.map(p => { const d = p.did === 'tc' ? null : S.debts.find(x => x.id === p.did); return `<button class="tx i" data-pid="${esc(p.id)}"><span class="av" aria-hidden="true">${p.did === 'tc' ? 'T' : 'D'}</span><span><strong>${esc(p.did === 'tc' ? 'Tarjeta de crédito' : d ? d.n : 'Deuda eliminada')}</strong><small>${esc(dayLabel(p.f))}</small></span><span class="amt">${esc(fmtC(p.a, d ? d.cur : 'PEN'))}</span></button>`; }).join('') : '<p class="sub" style="margin:0">Aún no registras pagos.</p>';
 }
 
 let dEd = null, pEd = null;
@@ -712,30 +743,51 @@ function show(id, focus) { lastFocus = document.activeElement; $(id).hidden = fa
 function openDebt(d) {
   dEd = d ? { ...d } : { id: rid('d'), ts: Date.now(), isNew: true };
   $('#ds-title').textContent = d ? 'Editar deuda' : 'Nueva deuda';
-  $('#ds-name').value = d ? d.n : ''; $('#ds-amt').value = d ? d.a : ''; $('#ds-q').value = d && d.q ? d.q : ''; $('#ds-dd').value = d && d.dd ? d.dd : '';
+  dEd.cur = curOf(dEd.cur);
+  $('#ds-name').value = d ? d.n : ''; $('#ds-amt').value = d ? d.a : ''; $('#ds-q').value = d && d.q ? d.q : ''; $('#ds-due').value = d && d.due ? d.due : '';
+  dsCur();
   $('#ds-err').textContent = ''; $('#ds-del').hidden = !d; $('#ds-sp').hidden = !!d;
   show('#ds', '#ds-name');
 }
+function dsCur() {
+  const c = dEd.cur; document.querySelectorAll('#ds-cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === c));
+  $('#ds-sym').textContent = CUR[c]; $('#ds-fxrow').hidden = c === 'PEN'; $('#ds-fxname').textContent = CUR[c]; $('#ds-fx').value = S.fx[c] || '';
+  dsHint();
+}
+function dsHint() {
+  if (!dEd) return;
+  const a = parseAmt($('#ds-amt').value), due = $('#ds-due').value, left = dEd.isNew ? a : a - (S.pays.filter(p => p.did === dEd.id).reduce((x, p) => x + p.a, 0));
+  $('#ds-hint').textContent = a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(due) && left > 0 ? planText({ cur: dEd.cur, due }, left).t : '';
+}
+$('#ds-cur').addEventListener('click', e => { const b = e.target.closest('button'); if (b && dEd) { dEd.cur = b.dataset.cur; dsCur(); } });
+['#ds-amt', '#ds-due'].forEach(id => $(id).addEventListener('input', dsHint));
 function openPay(did, p) {
   const d = did === 'tc' ? null : S.debts.find(x => x.id === did); if (did !== 'tc' && !d) return;
   pEd = p ? { ...p } : { id: rid('p'), did, ts: Date.now(), isNew: true };
   const owe = did === 'tc' ? (cardState().closedOwed || cardState().owed) : debtLeft(d);
   $('#ps-title').textContent = did === 'tc' ? 'Pago de tarjeta de crédito' : 'Pago de ' + d.n;
-  $('#ps-sub').textContent = did === 'tc' ? 'Por pagar: ' + money(cardState().closedOwed) + ' del estado de cuenta' + (cardState().curOwed ? ' y ' + money(cardState().curOwed) + ' del ciclo en curso.' : '.') : 'Te falta pagar ' + money(debtLeft(d)) + '.';
+  const c = d ? d.cur : 'PEN'; pEd.cur = c;
+  $('#ps-sub').textContent = did === 'tc' ? 'Por pagar: ' + money(cardState().closedOwed) + ' del estado de cuenta' + (cardState().curOwed ? ' y ' + money(cardState().curOwed) + ' del ciclo en curso.' : '.') : 'Te falta pagar ' + fmtC(debtLeft(d), c) + '.';
+  $('#ps-sym').textContent = CUR[c]; $('#ps-fxrow').hidden = c === 'PEN'; $('#ps-fxname').textContent = CUR[c]; $('#ps-fx').value = (p && p.fx) || S.fx[c] || '';
   $('#ps-amt').value = p ? p.a : ''; $('#ps-date').value = p ? p.f : today(); $('#ps-err').textContent = '';
-  const fill = $('#ps-fill'); fill.hidden = !!p || !(owe > 0.004); fill.dataset.v = owe.toFixed(2); fill.textContent = 'Pagar todo (' + money(owe) + ')';
-  $('#ps-note').textContent = did === 'tc' ? 'No se cuenta como gasto: tus compras con tarjeta ya se contaron.' : 'Se cuenta como gasto del mes en la categoría Deudas.';
+  const fill = $('#ps-fill'); fill.hidden = !!p || !(owe > 0.004); fill.dataset.v = owe.toFixed(2); fill.textContent = 'Pagar todo (' + fmtC(owe, c) + ')';
+  $('#ps-note').textContent = did === 'tc' ? 'No se cuenta como gasto: tus compras con tarjeta ya se contaron.' : 'Se cuenta como gasto del mes en la categoría Deudas' + (c !== 'PEN' ? ', convertido a soles con este tipo de cambio.' : '.');
   $('#ps-del').hidden = !p; $('#ps-sp').hidden = !!p;
   show('#ps', '#ps-amt');
 }
 $('#ps-fill').addEventListener('click', e => { $('#ps-amt').value = e.target.dataset.v; });
 $('#dsf').addEventListener('submit', e => {
   e.preventDefault();
-  const n = $('#ds-name').value.trim().slice(0, 40), a = parseAmt($('#ds-amt').value), q = $('#ds-q').value.trim() ? parseAmt($('#ds-q').value) : 0, dd = $('#ds-dd').value.trim() ? parseInt($('#ds-dd').value, 10) : 0;
+  const n = $('#ds-name').value.trim().slice(0, 40), a = parseAmt($('#ds-amt').value), q = $('#ds-q').value.trim() ? parseAmt($('#ds-q').value) : 0, due = $('#ds-due').value, c = dEd.cur;
+  const fxv = c !== 'PEN' && $('#ds-fx').value.trim() ? parseAmt($('#ds-fx').value) : 0;
   if (!n) { $('#ds-err').textContent = 'Escribe un nombre para la deuda.'; return; }
   if (!(a > 0)) { $('#ds-err').textContent = 'Escribe el monto total que debes.'; return; }
-  if (!(q >= 0) || !(dd >= 0 && dd <= 31)) { $('#ds-err').textContent = 'Revisa la cuota y el día de pago.'; return; }
-  const o = { id: dEd.id, n, a, q, dd, ts: dEd.ts }, isNew = dEd.isNew; closeSheet(); put('debts', o); toast(isNew ? 'Deuda agregada' : 'Deuda actualizada');
+  if (!(q >= 0)) { $('#ds-err').textContent = 'Revisa la cuota mensual.'; return; }
+  if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) { $('#ds-err').textContent = 'Revisa la fecha de pago.'; return; }
+  if (!(fxv >= 0)) { $('#ds-err').textContent = 'Revisa el tipo de cambio.'; return; }
+  const o = { id: dEd.id, n, a, cur: c, due, q, ts: dEd.ts }, isNew = dEd.isNew; closeSheet();
+  if (fxv > 0 && fxv !== S.fx[c]) putSettings({ fx: { ...S.fx, [c]: fxv } });
+  put('debts', o); toast(isNew ? 'Deuda agregada' : 'Deuda actualizada');
 });
 $('#ds-del').addEventListener('click', () => {
   const d = S.debts.find(x => x.id === dEd.id), ps = S.pays.filter(p => p.did === dEd.id); closeSheet(); if (!d) return;
@@ -746,7 +798,10 @@ $('#psf').addEventListener('submit', e => {
   e.preventDefault();
   const a = parseAmt($('#ps-amt').value); if (!(a > 0)) { $('#ps-err').textContent = 'Escribe cuánto pagaste.'; return; }
   const f = /^\d{4}-\d{2}-\d{2}$/.test($('#ps-date').value) ? $('#ps-date').value : today();
-  const o = { id: pEd.id, did: pEd.did, a, f, ts: pEd.ts }, isNew = pEd.isNew; closeSheet(); put('pays', o); toast('Pago de ' + money(a) + (isNew ? ' registrado' : ' actualizado'));
+  const c = pEd.cur || 'PEN', fxv = c !== 'PEN' ? parseAmt($('#ps-fx').value) : 0;
+  if (c !== 'PEN' && !(fxv > 0)) { $('#ps-err').textContent = 'Escribe el tipo de cambio para sumar este pago a tus gastos en soles.'; return; }
+  const o = { id: pEd.id, did: pEd.did, a, f, ts: pEd.ts }; if (fxv) o.fx = fxv;
+  const isNew = pEd.isNew; closeSheet(); put('pays', o); toast('Pago de ' + fmtC(a, c) + (isNew ? ' registrado' : ' actualizado'));
 });
 $('#ps-del').addEventListener('click', () => { const p = S.pays.find(x => x.id === pEd.id); closeSheet(); if (!p) return; del('pays', p.id); toast('Pago eliminado', () => put('pays', p)); });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeSheet()));
