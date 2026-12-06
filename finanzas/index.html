@@ -172,6 +172,7 @@ td.m{text-transform:capitalize}
     <div class="stack">
       <div class="panel" id="pace"></div>
       <div class="panel" id="goal"></div>
+      <div class="panel" id="card"></div>
     </div>
     <div class="stack">
       <div class="panel"><h2>En qué gastas</h2><p class="sub" id="cat-sub"></p><ul class="cats" id="cats-top"></ul><button class="link" data-go="graficos">Ver todos los gráficos →</button></div>
@@ -216,8 +217,10 @@ td.m{text-transform:capitalize}
     <p class="err" id="f-err" aria-live="polite"></p>
     <h2 id="f-title" class="lbl" style="font:inherit;font-size:14px;color:var(--mute)">Categoría (opcional)</h2>
     <div class="chips" id="f-cats"></div>
+    <div id="f-paybox"><p class="lbl">Pagado con</p><div class="seg" id="f-pay" style="margin-bottom:16px"><button type="button" data-p="tc">Tarjeta de crédito</button><button type="button" data-p="">Efectivo o débito</button></div></div>
     <input class="field" id="f-desc" maxlength="80" placeholder="Descripción (opcional)" aria-label="Descripción">
     <input class="field" id="f-date" type="date" aria-label="Fecha">
+    <p class="sub" id="f-hint" style="margin:-4px 0 8px;font-size:14px"></p>
     <div class="row"><button type="button" class="b-del sp" id="f-del">Eliminar</button><span class="sp" id="f-sp"></span><button type="button" class="btn b-ghost" id="f-cancel">Cancelar</button><button type="submit" class="btn b-ok" id="f-ok">Guardar</button></div>
   </form>
 </div>
@@ -228,6 +231,16 @@ td.m{text-transform:capitalize}
     <p class="sub">Cuánto quieres guardar cada mes. Lo descontamos de lo disponible para que sepas cuánto puedes gastar sin tocarlo.</p>
     <label class="money"><span>S/</span><input id="m-amt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Meta mensual"></label>
     <div class="row"><span class="sp"></span><button type="button" class="btn b-ghost" id="m-cancel">Cancelar</button><button type="submit" class="btn b-ok">Guardar meta</button></div>
+  </form>
+</div>
+
+<div class="ov" id="co" hidden>
+  <form class="sheet" id="cf" role="dialog" aria-modal="true" aria-labelledby="c-title" novalidate>
+    <h2 id="c-title">Día de corte de tu tarjeta</h2>
+    <p class="sub">Los consumos con tarjeta hechos después de este día se cuentan en el mes siguiente, como en tu estado de cuenta.</p>
+    <input class="field" id="c-day" type="number" min="1" max="31" inputmode="numeric" aria-label="Día de corte" style="font:600 28px Literata,serif;width:5em">
+    <p class="err" id="c-err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="b-del sp" id="c-off">No uso tarjeta</button><button type="button" class="btn b-ghost" id="c-cancel">Cancelar</button><button type="submit" class="btn b-ok">Guardar</button></div>
   </form>
 </div>
 
@@ -256,8 +269,11 @@ const dim = k => new Date(+k.slice(0, 4), +k.slice(5), 0).getDate();
 const parseAmt = v => { const n = parseFloat(String(v).replace(/\s/g, '').replace(/,(?=\d{1,2}$)/, '.').replace(/,/g, '')); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
-const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
+const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
 let DEMO = null;
+const cut = k => Math.min(S.corte, dim(k));
+const per = t => t.p === 'tc' && S.corte && +t.f.slice(8) > cut(mk(t.f)) ? addM(mk(t.f), 1) : mk(t.f);
+const dShort = f => +f.slice(8) + ' ' + MESES[+f.slice(5, 7) - 1].slice(0, 3);
 const isDemo = () => S.ready && !S.txs.length && !S.noDemo;
 const txs = () => isDemo() ? (DEMO ||= makeDemo()) : S.txs;
 const meta = () => isDemo() ? (S.meta || 600) : S.meta;
@@ -265,10 +281,10 @@ const sortTx = a => a.slice().sort((x, y) => x.f < y.f ? 1 : x.f > y.f ? -1 : (y
 
 function sums(k) {
   let i = 0, g = 0; const cat = {};
-  for (const t of txs()) if (mk(t.f) === k) { if (t.t === 'i') i += t.a; else { g += t.a; cat[t.c] = (cat[t.c] || 0) + t.a; } }
+  for (const t of txs()) if (per(t) === k) { if (t.t === 'i') i += t.a; else { g += t.a; cat[t.c] = (cat[t.c] || 0) + t.a; } }
   return { i, g, s: i - g, cat };
 }
-function monthsWithData() { const set = new Set(txs().map(t => mk(t.f))); set.add(mk(today())); return [...set].sort(); }
+function monthsWithData() { const set = new Set(txs().map(per)); set.add(mk(today())); return [...set].sort(); }
 
 function makeDemo() {
   const out = [], now = today(), cur = mk(now); let s = 11;
@@ -297,9 +313,9 @@ function makeDemo() {
 
 /* ---------- storage: per-person cloud store, or this browser ---------- */
 let col = null;
-const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); };
+const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); };
 const valid = v => v && (v.t === 'g' || v.t === 'i') && isFinite(+v.a) && +v.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.f);
-const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, ts: +v.ts || 0 });
+const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, p: v.p === 'tc' ? 'tc' : '', ts: +v.ts || 0 });
 async function initStore() {
   const local = () => { S.ready = true; S.cloud = false; render(); };
   try {
@@ -311,9 +327,9 @@ async function initStore() {
     const timer = setTimeout(() => { if (!S.ready) { S.ready = true; toast('No pudimos conectar con tu guardado. Mostramos lo de este dispositivo.'); render(); } }, 10000);
     col.onSnapshot(snap => {
       clearTimeout(timer);
-      const list = []; let m = 0;
-      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') m = Math.max(0, +v.meta || 0); else if (valid(v)) list.push(norm(d.id, v)); }
-      S.txs = list; S.meta = m; S.ready = true; S.cloud = true; cache(); render();
+      const list = []; let m = 0, c = 0;
+      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); } else if (valid(v)) list.push(norm(d.id, v)); }
+      S.txs = list; S.meta = m; S.corte = c; S.ready = true; S.cloud = true; cache(); render();
     }, e => { clearTimeout(timer); col = null; S.ready = true; S.cloud = false; toast('Se perdió la conexión con tu guardado; los cambios quedan en este dispositivo.'); render(); });
   } catch (e) { local(); }
 }
@@ -326,9 +342,10 @@ async function delTx(id) {
   if (col) { try { await col.doc(id).delete(); } catch (e) { failed(e); } return; }
   S.txs = S.txs.filter(t => t.id !== id); cache(); render();
 }
-async function putMeta(v) {
-  if (col) { try { await col.doc('ajustes').set({ meta: v }); } catch (e) { failed(e); } return; }
-  S.meta = v; cache(); render();
+async function putSettings(patch) {
+  const v = { meta: S.meta, corte: S.corte, ...patch };
+  if (col) { try { await col.doc('ajustes').set(v); } catch (e) { failed(e); } return; }
+  Object.assign(S, v); cache(); render();
 }
 
 /* ---------- rendering ---------- */
@@ -384,7 +401,7 @@ function catRows(k, limit, withDelta) {
 
 function txRow(t) {
   const title = t.d || t.c || (t.t === 'g' ? 'Gasto' : 'Ingreso');
-  const sub = (t.d ? t.c + ' · ' : '') + (t.t === 'g' ? 'Gasto' : 'Ingreso');
+  const sub = [t.d ? t.c : '', t.t === 'i' ? 'Ingreso' : t.p === 'tc' ? 'Tarjeta' : 'Gasto'].filter(Boolean).join(' · ');
   return `<button class="tx ${t.t}" data-id="${esc(t.id)}"><span class="av" aria-hidden="true">${esc((t.c || '?').charAt(0).toUpperCase())}</span><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span class="amt">${t.t === 'g' ? '−' : '+'}${esc(money(t.a))}</span></button>`;
 }
 const dayLabel = f => { const d = new Date(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8)); const s = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -410,15 +427,27 @@ function renderResumen(k, cur, M, disp) {
     const msg = cur.s >= M ? 'Meta cumplida: ahorraste ' + money(cur.s - M) + ' extra.' : 'Te faltan ' + money(M - Math.max(0, cur.s)) + ' para llegar a tu meta.';
     g.innerHTML = `<h2>Meta de ahorro</h2><p class="sub" style="margin:0">${esc(m0(Math.max(0, cur.s)))} de ${esc(m0(M))} este mes</p><div class="prog" role="img" aria-label="${Math.round(p * 100)}% de la meta"><i style="width:${(p * 100).toFixed(1)}%"></i></div><p class="sub" style="margin:0">${esc(msg)}</p><button class="link" data-act="meta">Cambiar meta</button>`;
   }
+  const c = $('#card');
+  if (!S.corte) c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub">Indica tu día de corte y tus consumos con tarjeta se contarán en el mes de su estado de cuenta.</p><button class="btn b-ok" data-act="corte">Definir día de corte</button>`;
+  else {
+    const pk = addM(k, -1), start = cut(pk) >= dim(pk) ? k + '-01' : pk + '-' + pad(cut(pk) + 1), end = k + '-' + pad(cut(k));
+    const list = txs().filter(t => t.t === 'g' && t.p === 'tc' && per(t) === k), tot = list.reduce((a, t) => a + t.a, 0);
+    const day = f => new Date(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8));
+    let st;
+    if (now > end) st = 'Ciclo cerrado el ' + dShort(end) + '.';
+    else if (now < start) st = 'El ciclo aún no empieza.';
+    else { const n = Math.round((day(end) - day(now)) / 864e5); st = n ? 'Cierra en ' + n + ' día' + (n > 1 ? 's' : '') + ' (' + dShort(end) + ').' : 'Cierra hoy.'; }
+    c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub" style="margin:0">Ciclo del ${dShort(start)} al ${dShort(end)}</p><p class="big">${esc(money(tot))}</p><p class="sub" style="margin:0">${list.length} consumo${list.length === 1 ? '' : 's'} con tarjeta en este ciclo. ${esc(st)}</p><button class="link" data-act="corte">Día de corte: ${S.corte} · Cambiar</button>`;
+  }
   $('#cat-sub').textContent = cur.g ? 'Total del mes: ' + money(cur.g) : '';
   $('#cats-top').innerHTML = catRows(k, 5, false);
-  const last = sortTx(txs().filter(t => mk(t.f) === k)).slice(0, 6);
+  const last = sortTx(txs().filter(t => per(t) === k)).slice(0, 6);
   $('#last').innerHTML = last.length ? last.map(txRow).join('') : '<p class="empty">Nada por aquí todavía. Usa los botones + Gasto o + Ingreso.</p>';
 }
 
 function renderList() {
   const q = S.q.trim().toLowerCase();
-  const list = sortTx(txs().filter(t => mk(t.f) === S.month && (S.f === 'all' || t.t === S.f) && (!q || (t.d + ' ' + t.c).toLowerCase().includes(q))));
+  const list = sortTx(txs().filter(t => per(t) === S.month && (S.f === 'all' || t.t === S.f) && (!q || (t.d + ' ' + t.c).toLowerCase().includes(q))));
   document.querySelectorAll('#flt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.f));
   if (!list.length) { $('#all').innerHTML = `<p class="empty">${q ? 'No encontramos movimientos con “' + esc(S.q) + '”.' : 'No hay movimientos en ' + esc(mName(S.month)) + '.'}</p>`; return; }
   let html = '', day = '';
@@ -531,6 +560,7 @@ function openSheet(t, tx) {
   lastFocus = document.activeElement;
   const k = S.month, nk = mk(today());
   ed = tx ? { ...tx } : { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, a: '', c: '', d: '', f: k === nk ? today() : k + '-01', ts: Date.now(), isNew: true };
+  ed.p = tx ? (tx.p || '') : ls.get('fin.pay', S.corte ? 'tc' : '');
   $('#f-amt').value = tx ? String(tx.a) : '';
   $('#f-desc').value = ed.d; $('#f-date').value = ed.f; $('#f-err').textContent = '';
   $('#f-del').hidden = !tx; $('#f-sp').hidden = !!tx;
@@ -545,8 +575,21 @@ function sheetType() {
   $('#f-cats').innerHTML = opts.map(c => `<button type="button" data-c="${c}" aria-pressed="${c === ed.c}">${c}</button>`).join('');
   $('#f-ok').textContent = ed.t === 'g' ? 'Guardar gasto' : 'Guardar ingreso';
   $('#f-ok').classList.toggle('g', ed.t === 'g');
+  $('#f-paybox').hidden = ed.t !== 'g';
+  document.querySelectorAll('#f-pay button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === ed.p));
+  hint();
 }
-function closeSheet() { $('#ov').hidden = true; $('#mo').hidden = true; ed = null; if (lastFocus) lastFocus.focus(); }
+function hint() {
+  const f = $('#f-date').value; let h = '';
+  if (ed && ed.t === 'g' && ed.p === 'tc') {
+    if (!S.corte) h = 'Define tu día de corte en el Resumen para ordenar los consumos por ciclo.';
+    else if (/^\d{4}-\d{2}-\d{2}$/.test(f)) { const pm = per({ p: 'tc', f }); h = (pm !== mk(f) ? 'Es después del corte (día ' + cut(mk(f)) + '): ' : '') + 'se cuenta en ' + mName(pm) + '.'; }
+  }
+  $('#f-hint').textContent = h;
+}
+$('#f-pay').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.p = b.dataset.p; ls.set('fin.pay', ed.p); sheetType(); } });
+$('#f-date').addEventListener('input', hint);
+function closeSheet() { $('#ov').hidden = true; $('#mo').hidden = true; $('#co').hidden = true; ed = null; if (lastFocus) lastFocus.focus(); }
 $('#f-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.t = b.dataset.t; if (!(ed.t === 'g' ? CATS : ORIG).includes(ed.c)) ed.c = ''; sheetType(); } });
 $('#f-cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.c = ed.c === b.dataset.c ? '' : b.dataset.c; sheetType(); } });
 $('#f').addEventListener('submit', e => {
@@ -554,9 +597,9 @@ $('#f').addEventListener('submit', e => {
   const a = parseAmt($('#f-amt').value);
   if (!(a > 0)) { $('#f-err').textContent = 'Escribe un monto mayor que cero.'; $('#f-amt').focus(); return; }
   const f = /^\d{4}-\d{2}-\d{2}$/.test($('#f-date').value) ? $('#f-date').value : today();
-  const tx = { id: ed.id, t: ed.t, a, c: ed.c || 'Otros', d: $('#f-desc').value.trim().slice(0, 80), f, ts: ed.ts || Date.now() };
+  const tx = { id: ed.id, t: ed.t, a, c: ed.c || 'Otros', d: $('#f-desc').value.trim().slice(0, 80), f, p: ed.t === 'g' ? ed.p : '', ts: ed.ts || Date.now() };
   const wasNew = ed.isNew; closeSheet(); putTx(tx);
-  if (mk(f) !== S.month) { S.month = mk(f); render(); }
+  if (per(tx) !== S.month) { S.month = per(tx); render(); }
   toast((tx.t === 'g' ? 'Gasto' : 'Ingreso') + ' de ' + money(a) + (wasNew ? ' registrado' : ' actualizado'));
 });
 $('#f-del').addEventListener('click', () => {
@@ -565,7 +608,10 @@ $('#f-del').addEventListener('click', () => {
 });
 $('#f-cancel').addEventListener('click', closeSheet);
 $('#m-cancel').addEventListener('click', closeSheet);
-$('#mf').addEventListener('submit', e => { e.preventDefault(); const v = parseAmt($('#m-amt').value || '0'); if (!(v >= 0)) return; closeSheet(); putMeta(v); toast(v ? 'Meta guardada: ' + money(v) + ' al mes' : 'Meta eliminada'); });
+$('#c-cancel').addEventListener('click', closeSheet);
+$('#c-off').addEventListener('click', () => { closeSheet(); putSettings({ corte: 0 }); toast('Ciclo de tarjeta desactivado'); });
+$('#cf').addEventListener('submit', e => { e.preventDefault(); const d = parseInt($('#c-day').value, 10); if (!(d >= 1 && d <= 31)) { $('#c-err').textContent = 'Escribe un día entre 1 y 31.'; return; } closeSheet(); putSettings({ corte: d }); toast('Día de corte guardado: ' + d); });
+$('#mf').addEventListener('submit', e => { e.preventDefault(); const v = parseAmt($('#m-amt').value || '0'); if (!(v >= 0)) return; closeSheet(); putSettings({ meta: v }); toast(v ? 'Meta guardada: ' + money(v) + ' al mes' : 'Meta eliminada'); });
 document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeSheet(); }));
 
 /* ---------- toast ---------- */
@@ -581,6 +627,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('.tx'); if (t) return openSheet(null, txs().find(x => x.id === t.dataset.id));
   const g = e.target.closest('[data-go]'); if (g) return (location.hash = g.dataset.go);
   if (e.target.closest('[data-act=meta]')) { lastFocus = document.activeElement; $('#m-amt').value = S.meta || ''; $('#mo').hidden = false; setTimeout(() => $('#m-amt').focus(), 30); return; }
+  if (e.target.closest('[data-act=corte]')) { lastFocus = document.activeElement; $('#c-day').value = S.corte || ''; $('#c-err').textContent = ''; $('#co').hidden = false; setTimeout(() => $('#c-day').focus(), 30); return; }
   const r = e.target.closest('#hist tr'); if (r) { S.month = r.dataset.k; location.hash = 'resumen'; render(); }
 });
 $('#hist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) e.target.click(); });
@@ -590,7 +637,7 @@ $('#flt').addEventListener('click', e => { const b = e.target.closest('button');
 $('#q').addEventListener('input', e => { S.q = e.target.value; renderList(); });
 $('#nodemo').addEventListener('click', () => { S.noDemo = true; ls.set('fin.nodemo', true); render(); });
 document.addEventListener('keydown', e => {
-  const open = !$('#ov').hidden || !$('#mo').hidden;
+  const open = !$('#ov').hidden || !$('#mo').hidden || !$('#co').hidden;
   if (e.key === 'Escape' && open) return closeSheet();
   if (open || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === 'g') { e.preventDefault(); openSheet('g'); } else if (e.key === 'i') { e.preventDefault(); openSheet('i'); }
