@@ -236,9 +236,9 @@ td.m{text-transform:capitalize}
 
 <div class="ov" id="co" hidden>
   <form class="sheet" id="cf" role="dialog" aria-modal="true" aria-labelledby="c-title" novalidate>
-    <h2 id="c-title">Día de corte de tu tarjeta</h2>
-    <p class="sub">Los consumos con tarjeta hechos después de este día se cuentan en el mes siguiente, como en tu estado de cuenta.</p>
-    <input class="field" id="c-day" type="number" min="1" max="31" inputmode="numeric" aria-label="Día de corte" style="font:600 28px Literata,serif;width:5em">
+    <h2 id="c-title">Fechas de tu tarjeta</h2>
+    <p class="sub">Los consumos con tarjeta hechos después de este día se cuentan en el mes siguiente, como en tu estado de cuenta. El día de pago es la fecha límite para pagar cada estado de cuenta.</p>
+    <div class="row" style="margin:0 0 6px;gap:16px"><label class="lbl">Día de corte<br><input class="field" id="c-day" type="number" min="1" max="31" inputmode="numeric" style="font:600 28px Literata,serif;width:5em;margin:6px 0 0"></label><label class="lbl">Día de pago<br><input class="field" id="c-pay" type="number" min="1" max="31" inputmode="numeric" style="font:600 28px Literata,serif;width:5em;margin:6px 0 0"></label></div>
     <p class="err" id="c-err" aria-live="polite"></p>
     <div class="row"><button type="button" class="b-del sp" id="c-off">No uso tarjeta</button><button type="button" class="btn b-ghost" id="c-cancel">Cancelar</button><button type="submit" class="btn b-ok">Guardar</button></div>
   </form>
@@ -269,10 +269,11 @@ const dim = k => new Date(+k.slice(0, 4), +k.slice(5), 0).getDate();
 const parseAmt = v => { const n = parseFloat(String(v).replace(/\s/g, '').replace(/,(?=\d{1,2}$)/, '.').replace(/,/g, '')); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
-const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
+const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), pago: ls.get('fin.pago', 0), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
 let DEMO = null;
 const cut = k => Math.min(S.corte, dim(k));
 const per = t => t.p === 'tc' && S.corte && +t.f.slice(8) > cut(mk(t.f)) ? addM(mk(t.f), 1) : mk(t.f);
+const due = k => { const m = S.pago > S.corte ? k : addM(k, 1); return m + '-' + pad(Math.min(S.pago, dim(m))); };
 const dShort = f => +f.slice(8) + ' ' + MESES[+f.slice(5, 7) - 1].slice(0, 3);
 const isDemo = () => S.ready && !S.txs.length && !S.noDemo;
 const txs = () => isDemo() ? (DEMO ||= makeDemo()) : S.txs;
@@ -313,7 +314,7 @@ function makeDemo() {
 
 /* ---------- storage: per-person cloud store, or this browser ---------- */
 let col = null;
-const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); };
+const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); ls.set('fin.pago', S.pago); };
 const valid = v => v && (v.t === 'g' || v.t === 'i') && isFinite(+v.a) && +v.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.f);
 const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, p: v.p === 'tc' ? 'tc' : '', ts: +v.ts || 0 });
 async function initStore() {
@@ -327,9 +328,9 @@ async function initStore() {
     const timer = setTimeout(() => { if (!S.ready) { S.ready = true; toast('No pudimos conectar con tu guardado. Mostramos lo de este dispositivo.'); render(); } }, 10000);
     col.onSnapshot(snap => {
       clearTimeout(timer);
-      const list = []; let m = 0, c = 0;
-      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); } else if (valid(v)) list.push(norm(d.id, v)); }
-      S.txs = list; S.meta = m; S.corte = c; S.ready = true; S.cloud = true; cache(); render();
+      const list = []; let m = 0, c = 0, pg = 0;
+      for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); pg = Math.min(31, Math.max(0, Math.round(+v.pago || 0))); } else if (valid(v)) list.push(norm(d.id, v)); }
+      S.txs = list; S.meta = m; S.corte = c; S.pago = pg; S.ready = true; S.cloud = true; cache(); render();
     }, e => { clearTimeout(timer); col = null; S.ready = true; S.cloud = false; toast('Se perdió la conexión con tu guardado; los cambios quedan en este dispositivo.'); render(); });
   } catch (e) { local(); }
 }
@@ -343,7 +344,7 @@ async function delTx(id) {
   S.txs = S.txs.filter(t => t.id !== id); cache(); render();
 }
 async function putSettings(patch) {
-  const v = { meta: S.meta, corte: S.corte, ...patch };
+  const v = { meta: S.meta, corte: S.corte, pago: S.pago, ...patch };
   if (col) { try { await col.doc('ajustes').set(v); } catch (e) { failed(e); } return; }
   Object.assign(S, v); cache(); render();
 }
@@ -437,7 +438,14 @@ function renderResumen(k, cur, M, disp) {
     if (now > end) st = 'Ciclo cerrado el ' + dShort(end) + '.';
     else if (now < start) st = 'El ciclo aún no empieza.';
     else { const n = Math.round((day(end) - day(now)) / 864e5); st = n ? 'Cierra en ' + n + ' día' + (n > 1 ? 's' : '') + ' (' + dShort(end) + ').' : 'Cierra hoy.'; }
-    c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub" style="margin:0">Ciclo del ${dShort(start)} al ${dShort(end)}</p><p class="big">${esc(money(tot))}</p><p class="sub" style="margin:0">${list.length} consumo${list.length === 1 ? '' : 's'} con tarjeta en este ciclo. ${esc(st)}</p><button class="link" data-act="corte">Día de corte: ${S.corte} · Cambiar</button>`;
+    const cyc = q => txs().filter(t => t.t === 'g' && t.p === 'tc' && per(t) === q).reduce((a, t) => a + t.a, 0);
+    let next = '';
+    if (S.pago) {
+      st += ' Se paga hasta el ' + dShort(due(k)) + '.';
+      const pq = addM(k, -1), pd = due(pq), owed = cyc(pq);
+      if (k === ck && owed && now <= pd) { const n = Math.round((day(pd) - day(now)) / 864e5); next = `<div style="margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--exp) 10%,transparent)"><b>Próximo pago: ${esc(money(owed))}</b><br><span class="sub" style="margin:0">Estado de cuenta de ${esc(MESES[+pq.slice(5) - 1])}, hasta el ${dShort(pd)}${n ? ' (faltan ' + n + ' día' + (n > 1 ? 's' : '') + ')' : ' (vence hoy)'}.</span></div>`; }
+    }
+    c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub" style="margin:0">Ciclo del ${dShort(start)} al ${dShort(end)}</p><p class="big">${esc(money(tot))}</p><p class="sub" style="margin:0">${list.length} consumo${list.length === 1 ? '' : 's'} con tarjeta en este ciclo. ${esc(st)}</p>${next}<button class="link" data-act="corte">Corte: día ${S.corte}${S.pago ? ' · Pago: día ' + S.pago : ''} · Cambiar</button>`;
   }
   $('#cat-sub').textContent = cur.g ? 'Total del mes: ' + money(cur.g) : '';
   $('#cats-top').innerHTML = catRows(k, 5, false);
@@ -609,8 +617,8 @@ $('#f-del').addEventListener('click', () => {
 $('#f-cancel').addEventListener('click', closeSheet);
 $('#m-cancel').addEventListener('click', closeSheet);
 $('#c-cancel').addEventListener('click', closeSheet);
-$('#c-off').addEventListener('click', () => { closeSheet(); putSettings({ corte: 0 }); toast('Ciclo de tarjeta desactivado'); });
-$('#cf').addEventListener('submit', e => { e.preventDefault(); const d = parseInt($('#c-day').value, 10); if (!(d >= 1 && d <= 31)) { $('#c-err').textContent = 'Escribe un día entre 1 y 31.'; return; } closeSheet(); putSettings({ corte: d }); toast('Día de corte guardado: ' + d); });
+$('#c-off').addEventListener('click', () => { closeSheet(); putSettings({ corte: 0, pago: 0 }); toast('Ciclo de tarjeta desactivado'); });
+$('#cf').addEventListener('submit', e => { e.preventDefault(); const d = parseInt($('#c-day').value, 10); if (!(d >= 1 && d <= 31)) { $('#c-err').textContent = 'Escribe un día entre 1 y 31.'; return; } const pv = $('#c-pay').value.trim(), pd = pv ? parseInt(pv, 10) : 0; if (!(pd >= 0 && pd <= 31)) { $('#c-err').textContent = 'El día de pago debe estar entre 1 y 31.'; return; } closeSheet(); putSettings({ corte: d, pago: pd }); toast('Corte: día ' + d + (pd ? ' · Pago: día ' + pd : '')); });
 $('#mf').addEventListener('submit', e => { e.preventDefault(); const v = parseAmt($('#m-amt').value || '0'); if (!(v >= 0)) return; closeSheet(); putSettings({ meta: v }); toast(v ? 'Meta guardada: ' + money(v) + ' al mes' : 'Meta eliminada'); });
 document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeSheet(); }));
 
@@ -627,7 +635,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('.tx'); if (t) return openSheet(null, txs().find(x => x.id === t.dataset.id));
   const g = e.target.closest('[data-go]'); if (g) return (location.hash = g.dataset.go);
   if (e.target.closest('[data-act=meta]')) { lastFocus = document.activeElement; $('#m-amt').value = S.meta || ''; $('#mo').hidden = false; setTimeout(() => $('#m-amt').focus(), 30); return; }
-  if (e.target.closest('[data-act=corte]')) { lastFocus = document.activeElement; $('#c-day').value = S.corte || ''; $('#c-err').textContent = ''; $('#co').hidden = false; setTimeout(() => $('#c-day').focus(), 30); return; }
+  if (e.target.closest('[data-act=corte]')) { lastFocus = document.activeElement; $('#c-day').value = S.corte || ''; $('#c-pay').value = S.pago || ''; $('#c-err').textContent = ''; $('#co').hidden = false; setTimeout(() => $('#c-day').focus(), 30); return; }
   const r = e.target.closest('#hist tr'); if (r) { S.month = r.dataset.k; location.hash = 'resumen'; render(); }
 });
 $('#hist').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) e.target.click(); });
