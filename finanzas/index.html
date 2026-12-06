@@ -80,6 +80,10 @@ main{padding-block:28px 40px}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .kv small{display:block;color:var(--mute);font-size:13px}
 .late{color:var(--exp);font-weight:600}
+.kv.btnrow{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kv.btnrow:hover{background:color-mix(in srgb,var(--panel) 70%,var(--line))}
+.tx.soon .amt,.tx.soon strong{opacity:.62}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--inc) 14%,transparent);color:var(--inc);font-weight:600;margin-left:6px;vertical-align:1px}
 .line{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:12px 0 6px}
 .line i{display:block;height:100%;background:var(--exp)}
 .debt{padding:14px 0;border-top:1px solid var(--line)}
@@ -197,6 +201,7 @@ td.m{text-transform:capitalize}
       <div class="panel" id="pace"></div>
       <div class="panel" id="goal"></div>
       <div class="panel" id="card"></div>
+      <div class="panel" id="fixed"></div>
       <div class="panel" id="savefor" hidden></div>
       <div class="panel" id="goalnow" hidden></div>
     </div>
@@ -260,6 +265,7 @@ td.m{text-transform:capitalize}
     <p class="err" id="f-err" aria-live="polite"></p>
     <h2 id="f-title" class="lbl" style="font:inherit;font-size:14px;color:var(--mute)">Categoría (opcional)</h2>
     <div class="chips" id="f-cats"></div>
+    <div id="f-fixbox" hidden><p class="lbl">¿Es uno de tus ingresos fijos?</p><div class="chips" id="f-fix"></div></div>
     <div id="f-paybox"><p class="lbl">Pagado con</p><div class="seg" id="f-pay" style="margin-bottom:16px"><button type="button" data-p="tc">Tarjeta de crédito</button><button type="button" data-p="">Efectivo o débito</button></div></div>
     <input class="field" id="f-desc" maxlength="80" placeholder="Descripción (opcional)" aria-label="Descripción">
     <input class="field" id="f-date" type="date" aria-label="Fecha">
@@ -308,15 +314,28 @@ td.m{text-transform:capitalize}
   <form class="sheet" id="gsf" role="dialog" aria-modal="true" aria-labelledby="gs-title" novalidate>
     <h2 id="gs-title">Nueva meta de ahorro</h2>
     <input class="field" id="gs-name" maxlength="40" placeholder="¿Para qué ahorras? (ej. Viaje a Madrid)" aria-label="Nombre de la meta">
-    <p class="lbl">¿Cuánto vas a separar cada mes?</p>
-    <label class="money" style="margin-top:0"><span>S/</span><input id="gs-mon" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Monto mensual"></label>
+    <p class="lbl">¿Cuánto quieres juntar en total?</p>
+    <label class="money" style="margin-top:0"><span>S/</span><input id="gs-mon" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Monto total de la meta"></label>
+    <p class="sub" style="font-size:13px;margin:-6px 0 12px">Lo repartimos entre los meses del plan. Si un mes ahorras más o menos, los meses que quedan se ajustan solos.</p>
     <div class="row" style="margin:0 0 6px;gap:16px;align-items:flex-start"><label class="lbl">Desde el mes<br><input class="field" id="gs-m1" type="month" placeholder="2027-01" style="width:11em;margin:6px 0 0"></label><label class="lbl">Hasta el mes<br><input class="field" id="gs-m2" type="month" placeholder="2027-03" style="width:11em;margin:6px 0 0"></label></div>
     <div class="row" style="margin:0 0 6px;gap:16px;align-items:flex-start"><label class="lbl">Fecha del viaje u objetivo (opcional)<br><input class="field" id="gs-f" type="date" style="width:11em;margin:6px 0 0"></label><label class="lbl">Hasta (opcional)<br><input class="field" id="gs-f2" type="date" style="width:11em;margin:6px 0 0"></label></div>
-    <p class="lbl">Monto mínimo que necesitas (opcional)</p>
+    <p class="lbl">Monto mínimo que necesitas (opcional; también sirve para ver la meta en otra moneda)</p>
     <div class="row" style="margin:0 0 8px;gap:10px"><div class="seg" id="gs-cur"><button type="button" data-cur="PEN">S/</button><button type="button" data-cur="USD">US$</button><button type="button" data-cur="EUR">€</button></div><input class="field" id="gs-min" inputmode="decimal" placeholder="ej. 700" style="width:9em;margin:0" aria-label="Monto mínimo"></div>
     <p class="sub" id="gs-hint" style="font-size:14px;margin:0 0 8px"></p>
     <p class="err" id="gs-err" aria-live="polite"></p>
     <div class="row"><button type="button" class="b-del sp" id="gs-del">Eliminar</button><span class="sp" id="gs-sp"></span><button type="button" class="btn b-ghost" data-close>Cancelar</button><button type="submit" class="btn b-ok">Guardar meta</button></div>
+  </form>
+</div>
+
+<div class="ov" id="fs" hidden>
+  <form class="sheet" id="fsf" role="dialog" aria-modal="true" aria-labelledby="fs-title" novalidate>
+    <h2 id="fs-title">Nuevo ingreso fijo</h2>
+    <p class="sub">Un ingreso que te llega todos los meses. Se cuenta solo en cada mes, sin que tengas que registrarlo.</p>
+    <input class="field" id="fs-name" maxlength="30" placeholder="¿De dónde viene? (ej. Sueldo, Papá)" aria-label="Nombre del ingreso">
+    <label class="money"><span>S/</span><input id="fs-amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto mensual"></label>
+    <div class="row" style="margin:0 0 6px;gap:16px;align-items:flex-start"><label class="lbl">¿Cuándo llega?<br><select class="field" id="fs-day" style="width:12em;margin:6px 0 0"></select></label><label class="lbl">Desde el mes<br><input class="field" id="fs-m1" type="month" style="width:11em;margin:6px 0 0"></label></div>
+    <p class="err" id="fs-err" aria-live="polite"></p>
+    <div class="row"><button type="button" class="b-del sp" id="fs-del">Eliminar</button><span class="sp" id="fs-sp"></span><button type="button" class="btn b-ghost" data-close>Cancelar</button><button type="submit" class="btn b-ok">Guardar</button></div>
   </form>
 </div>
 
@@ -361,35 +380,53 @@ const parseAmt = v => { const n = parseFloat(String(v).replace(/\s/g, '').replac
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 const VIEWS = ['resumen', 'movimientos', 'graficos', 'deuda', 'metas', 'historial'];
-const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), pago: ls.get('fin.pago', 0), linea: ls.get('fin.linea', 0), tea: ls.get('fin.tea', 0), debts: ls.get('fin.debts', []), goals: ls.get('fin.goals', []), fx: ls.get('fin.fx', {}), pays: ls.get('fin.pays', []), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
+const S = { txs: ls.get('fin.txs', []), meta: ls.get('fin.meta', 0), corte: ls.get('fin.corte', 0), pago: ls.get('fin.pago', 0), linea: ls.get('fin.linea', 0), tea: ls.get('fin.tea', 0), debts: ls.get('fin.debts', []), goals: ls.get('fin.goals', []), fx: ls.get('fin.fx', {}), pays: ls.get('fin.pays', []), fixed: ls.get('fin.fixed', []), view: 'resumen', month: mk(today()), ready: false, f: 'all', q: '', noDemo: ls.get('fin.nodemo', false), cloud: false };
 let DEMO = null;
+S.goals = S.goals.filter(g => g && g.m1 && g.m2).map(g => g.tot > 0 ? g : { ...g, tot: (+g.mon || 0) * (((+g.m2.slice(0, 4) - +g.m1.slice(0, 4)) * 12 + +g.m2.slice(5) - +g.m1.slice(5)) + 1) });
+S.fixed = S.fixed.filter(x => x && x.id).map(x => ({ ...x, skip: x.skip || [] }));
 const cut = k => Math.min(S.corte, dim(k));
 const per = t => t.p === 'tc' && S.corte && +t.f.slice(8) > cut(mk(t.f)) ? addM(mk(t.f), 1) : mk(t.f);
 const due = k => { const m = S.pago > S.corte ? k : addM(k, 1); return m + '-' + pad(Math.min(S.pago, dim(m))); };
 const dShort = f => +f.slice(8) + ' ' + MESES[+f.slice(5, 7) - 1].slice(0, 3);
-const isDemo = () => S.ready && !S.txs.length && !S.goals.length && !S.debts.length && !S.pays.length && !S.noDemo;
+const isDemo = () => S.ready && !S.txs.length && !S.goals.length && !S.debts.length && !S.pays.length && !S.fixed.length && !S.noDemo;
 const payTx = () => S.pays.filter(p => p.did !== 'tc' && p.src !== 'ahorro').map(p => { const d = S.debts.find(x => x.id === p.did); return d && { id: 'pay:' + p.id, t: 'g', a: Math.round(p.a * (d.cur === 'PEN' ? 1 : p.fx || S.fx[d.cur] || 0) * 100) / 100, c: 'Deudas', d: 'Pago de ' + d.n, f: p.f, p: '', ts: p.ts, pay: p.id }; }).filter(x => x && x.a > 0);
-const txs = () => isDemo() ? (DEMO ||= makeDemo()) : S.txs.concat(payTx());
+// Fixed monthly incomes: counted automatically in every month unless a real one is registered (fid) or the month is skipped.
+const fixWhen = x => x.d ? 'el ' + x.d + ' de cada mes' : 'la primera semana de cada mes';
+const fixDate = (x, k) => k + '-' + pad(Math.min(x.d || 7, dim(k)));
+const horizon = () => { let h = mk(today()); if (S.month > h) h = S.month; for (const g of S.goals) { if (g.m2 > h) h = g.m2; if (g.f2 && mk(g.f2) > h) h = mk(g.f2); } for (const d of S.debts) if (d.due && mk(d.due) > h) h = mk(d.due); return h; };
+function fixTx() {
+  if (isDemo() || !S.fixed.length) return [];
+  const out = [], H = horizon(), now = today(), have = new Set(S.txs.filter(t => t.fid).map(t => t.fid + '|' + mk(t.f)));
+  for (const x of S.fixed) for (const k of monthsIn(x.m1, H)) {
+    if (have.has(x.id + '|' + k) || x.skip.includes(k)) continue;
+    const f = fixDate(x, k);
+    out.push({ id: 'fx:' + x.id + ':' + k, t: 'i', a: x.a, c: 'Fijo', d: x.n, f, p: '', ts: 0, fix: x.id, soon: f > now });
+  }
+  return out;
+}
+const txs = () => isDemo() ? (DEMO ||= makeDemo()) : S.txs.concat(payTx(), fixTx());
 const CC = { Comida: '#d62839', Transporte: '#2f7fd1', Casa: '#127a5a', Servicios: '#d97706', Salud: '#0891b2', Ocio: '#7c3aed', Compras: '#db2777', 'Educación': '#65a30d', Otros: '#8a94a6', Deudas: '#5b6b85' };
 const CUR = { PEN: 'S/', USD: 'US$', EUR: '€' };
 const curOf = c => CUR[c] ? c : 'PEN';
 const fmtC = (n, c) => curOf(c) === 'PEN' ? money(n) : (n < 0 ? '-' : '') + CUR[c] + ' ' + Math.abs(n).toLocaleString('es-PE', { minimumFractionDigits: Math.abs(n % 1) < 0.005 ? 0 : 2, maximumFractionDigits: 2 });
 const toPEN = (n, c) => curOf(c) === 'PEN' ? n : S.fx[c] > 0 ? n * S.fx[c] : null;
 const dLong = f => dShort(f) + (f.slice(0, 4) !== today().slice(0, 4) ? ' ' + f.slice(0, 4) : '');
-const incName = t => (t.d || t.c || 'ingreso').toLowerCase() + ' del ' + dShort(t.f);
+const incName = t => { const x = S.fixed.find(y => y.id === (t.fix || t.fid)); return (t.d || t.c || 'ingreso').toLowerCase() + (x && !x.d ? ' de inicios de ' + MESES[+t.f.slice(5, 7) - 1] : ' del ' + dShort(t.f)); };
 // Plan for a debt: what arrives before its due date, and how much of it to set aside.
 function planText(d, left) {
   const c = d.cur, now = today(), days = dayDiff(now, d.due), need = toPEN(left, c);
   const eq = c !== 'PEN' && need != null ? ' (≈ ' + money(Math.ceil(need)) + ')' : '';
   if (days < 0) return { late: true, warn: true, need, t: 'Venció el ' + dLong(d.due) + '. Te faltan ' + fmtC(left, c) + eq + '.' };
   const when = days ? 'Vence el ' + dLong(d.due) + ' (faltan ' + days + ' día' + (days > 1 ? 's' : '') + ').' : 'Vence hoy.';
-  const arr = S.txs.filter(t => t.t === 'i' && t.f > now && t.f <= d.due).sort((a, b) => a.f.localeCompare(b.f)), A = arr.reduce((x, t) => x + t.a, 0);
+  const arr = txs().filter(t => t.t === 'i' && t.f > now && t.f <= d.due).sort((a, b) => a.f.localeCompare(b.f)), A = arr.reduce((x, t) => x + t.a, 0);
   if (!arr.length) return { warn: days <= 7, need, src: 'con lo que ya tienes', t: when + ' Antes de esa fecha no tienes ingresos registrados: necesitas tener listos ' + fmtC(left, c) + eq + ' con lo que ya tienes o tus ahorros. Si esperas algún ingreso antes, regístralo con su fecha.' };
   const names = arr.map(t => money(t.a) + ' (' + incName(t) + ')').join(' y ');
   if (need == null) return { warn: days <= 7, need, t: when + ' Antes de esa fecha te entran ' + names + '. Agrega el tipo de cambio de la deuda para saber cuánto separar en soles.' };
   if (need <= A + 0.005) {
-    const parts = arr.map(t => money(Math.ceil(need * t.a / A * 10) / 10) + ' de tu ' + incName(t));
-    return { warn: days <= 7, need, src: arr.length === 1 ? 'de tu ' + incName(arr[0]) : 'de lo que te entra', t: when + ' Antes de esa fecha te entran ' + names + '. Separa ' + parts.join(' y ') + ' para pagarla (' + Math.round(need / A * 100) + '% de esos ingresos).' };
+    let r = need; const used = [];
+    for (const t of arr) { if (r <= 0.005) break; const v = Math.min(r, t.a); used.push([t, v]); r -= v; }
+    const parts = used.map(([t, v]) => money(Math.ceil(v)) + (v >= t.a - 0.005 ? ' (todo)' : '') + ' de tu ' + incName(t));
+    return { warn: days <= 7, need, src: used.length === 1 ? 'de tu ' + incName(used[0][0]) : 'de lo que te entra', t: when + ' Antes de esa fecha te entran ' + names + '. Separa ' + parts.join(' y ') + ' para pagarla' + (used.length < arr.length ? '; así lo que te llega después queda libre.' : '.') };
   }
   const short = Math.ceil(need - A);
   return { warn: true, need, short, t: when + ' Antes de esa fecha solo te entran ' + names + '. Aunque separes todo, te faltarían ' + money(short) + ': cúbrelos con tus ahorros o con otro ingreso antes del ' + dShort(d.due) + '.' };
@@ -401,15 +438,26 @@ const dayDiff = (a, b) => Math.round((new Date(+b.slice(0, 4), +b.slice(5, 7) - 
 const meta = () => isDemo() ? (S.meta || 600) : S.meta;
 const monthsIn = (a, b) => { const o = []; for (let m = a; m <= b && o.length < 60; m = addM(m, 1)) o.push(m); return o; };
 const goalsIn = k => isDemo() ? [] : S.goals.filter(g => g.m1 <= k && k <= g.m2);
-const metaFor = k => { const gm = goalsIn(k).reduce((a, g) => a + g.mon, 0); return Math.max(meta(), gm); };
-const goalSaved = g => { const now = mk(today()); return monthsIn(g.m1, g.m2).filter(m => m <= now).reduce((a, m) => a + Math.max(0, sums(m).s), 0); };
+const split = (T, n) => { T = Math.max(0, Math.ceil(T - 0.005)); const b = Math.floor(T / n), r = T - b * n; return Array.from({ length: n }, (_, i) => b + (i < r ? 1 : 0)); };
+// Spending dated within the trip is the goal being used, so it does not lower what the goal has saved.
+const tripSpent = (g, m) => g.f ? txs().filter(t => t.t === 'g' && (!m || per(t) === m) && t.f >= g.f && t.f <= (g.f2 || g.f)).reduce((a, t) => a + t.a, 0) : 0;
+const gSav = (g, m) => Math.max(0, sums(m).s + tripSpent(g, m));
+// Months already closed keep their share; what is still missing is spread over the current and later months.
+function goalPlan(g) {
+  const now = mk(today()), ms = monthsIn(g.m1, g.m2), past = ms.filter(m => m < now), base = split(g.tot, ms.length);
+  const sp = split(g.tot - past.reduce((a, m) => a + gSav(g, m), 0), Math.max(1, ms.length - past.length));
+  return ms.map((m, i) => ({ m, need: m < now ? base[i] : sp[i - past.length] }));
+}
+const goalNeed = (g, k) => { const p = goalPlan(g).find(x => x.m === k); return p ? p.need : 0; };
+const metaFor = k => Math.max(meta(), goalsIn(k).reduce((a, g) => a + goalNeed(g, k), 0));
+const goalSaved = g => { const now = mk(today()); return monthsIn(g.m1, g.m2).filter(m => m <= now).reduce((a, m) => a + gSav(g, m), 0); };
 const mLong = k => MESES[+k.slice(5) - 1].replace(/^./, c => c.toUpperCase()) + ' ' + k.slice(0, 4);
 const sortTx = a => a.slice().sort((x, y) => x.f < y.f ? 1 : x.f > y.f ? -1 : (y.ts || 0) - (x.ts || 0));
 
 function sums(k) {
-  let i = 0, g = 0; const cat = {};
-  for (const t of txs()) if (per(t) === k) { if (t.t === 'i') i += t.a; else { g += t.a; cat[t.c] = (cat[t.c] || 0) + t.a; } }
-  return { i, g, s: i - g, cat };
+  let i = 0, g = 0, ip = 0; const cat = {};
+  for (const t of txs()) if (per(t) === k) { if (t.t === 'i') { i += t.a; if (t.soon) ip += t.a; } else { g += t.a; cat[t.c] = (cat[t.c] || 0) + t.a; } }
+  return { i, g, s: i - g, ip, cat };
 }
 function monthsWithData() { const set = new Set(txs().map(per)); set.add(mk(today())); return [...set].sort(); }
 
@@ -440,9 +488,9 @@ function makeDemo() {
 
 /* ---------- storage: per-person cloud store, or this browser ---------- */
 let col = null;
-const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); ls.set('fin.pago', S.pago); ls.set('fin.linea', S.linea); ls.set('fin.tea', S.tea); ls.set('fin.debts', S.debts); ls.set('fin.goals', S.goals); ls.set('fin.fx', S.fx); ls.set('fin.pays', S.pays); };
+const cache = () => { ls.set('fin.txs', S.txs); ls.set('fin.meta', S.meta); ls.set('fin.corte', S.corte); ls.set('fin.pago', S.pago); ls.set('fin.linea', S.linea); ls.set('fin.tea', S.tea); ls.set('fin.debts', S.debts); ls.set('fin.goals', S.goals); ls.set('fin.fx', S.fx); ls.set('fin.pays', S.pays); ls.set('fin.fixed', S.fixed); };
 const valid = v => v && (v.t === 'g' || v.t === 'i') && isFinite(+v.a) && +v.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v.f);
-const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, p: v.p === 'tc' ? 'tc' : '', ts: +v.ts || 0 });
+const norm = (id, v) => ({ id, t: v.t, a: +v.a, c: String(v.c || 'Otros').slice(0, 30), d: String(v.d || '').slice(0, 80), f: v.f, p: v.p === 'tc' ? 'tc' : '', fid: v.t === 'i' && typeof v.fid === 'string' ? v.fid.slice(0, 40) : '', ts: +v.ts || 0 });
 async function initStore() {
   const local = () => { S.ready = true; S.cloud = false; render(); };
   try {
@@ -454,18 +502,19 @@ async function initStore() {
     const timer = setTimeout(() => { if (!S.ready) { S.ready = true; toast('No pudimos conectar con tu guardado. Mostramos lo de este dispositivo.'); render(); } }, 10000);
     col.onSnapshot(snap => {
       clearTimeout(timer);
-      const list = [], debts = [], pays = [], goals = []; let m = 0, c = 0, pg = 0, lin = 0, te = 0, fx = {};
+      const list = [], debts = [], pays = [], goals = [], fixed = []; let m = 0, c = 0, pg = 0, lin = 0, te = 0, fx = {};
       for (const d of snap.docs) { const v = d.data(); if (d.id === 'ajustes') { m = Math.max(0, +v.meta || 0); c = Math.min(31, Math.max(0, Math.round(+v.corte || 0))); pg = Math.min(31, Math.max(0, Math.round(+v.pago || 0))); lin = Math.max(0, +v.linea || 0); te = Math.min(500, Math.max(0, +v.tea || 0)); const f0 = v.fx || {}; for (const k of ['USD', 'EUR']) if (+f0[k] > 0) fx[k] = +f0[k]; }
-        else if (v.k === 'meta') { if (v.n && +v.mon > 0 && /^\d{4}-\d{2}$/.test(v.m1) && /^\d{4}-\d{2}$/.test(v.m2) && v.m1 <= v.m2) goals.push({ id: d.id, n: String(v.n).slice(0, 40), mon: +v.mon, m1: v.m1, m2: v.m2, min: Math.max(0, +v.min || 0), minCur: curOf(v.minCur), f: /^\d{4}-\d{2}-\d{2}$/.test(v.f) ? v.f : '', f2: /^\d{4}-\d{2}-\d{2}$/.test(v.f2) ? v.f2 : '', ts: +v.ts || 0 }); }
+        else if (v.k === 'fijo') { if (v.n && +v.a > 0 && /^\d{4}-\d{2}$/.test(v.m1)) fixed.push({ id: d.id, n: String(v.n).slice(0, 30), a: +v.a, d: Math.min(31, Math.max(0, Math.round(+v.d || 0))), m1: v.m1, skip: Array.isArray(v.skip) ? v.skip.filter(x => /^\d{4}-\d{2}$/.test(x)) : [], ts: +v.ts || 0 }); }
+        else if (v.k === 'meta') { const ok = /^\d{4}-\d{2}$/.test(v.m1) && /^\d{4}-\d{2}$/.test(v.m2) && v.m1 <= v.m2, tot = +v.tot > 0 ? +v.tot : ok ? (+v.mon || 0) * monthsIn(v.m1, v.m2).length : 0; if (v.n && ok && tot > 0) goals.push({ id: d.id, n: String(v.n).slice(0, 40), tot, m1: v.m1, m2: v.m2, min: Math.max(0, +v.min || 0), minCur: curOf(v.minCur), f: /^\d{4}-\d{2}-\d{2}$/.test(v.f) ? v.f : '', f2: /^\d{4}-\d{2}-\d{2}$/.test(v.f2) ? v.f2 : '', ts: +v.ts || 0 }); }
         else if (v.k === 'deuda') { if (v.n && +v.a > 0) debts.push({ id: d.id, n: String(v.n).slice(0, 40), a: +v.a, q: Math.max(0, +v.q || 0), dd: Math.min(31, Math.max(0, Math.round(+v.dd || 0))), cur: curOf(v.cur), due: /^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : '', ts: +v.ts || 0 }); }
         else if (v.k === 'pago') { if (+v.a > 0 && typeof v.did === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.f)) pays.push({ id: d.id, did: v.did, a: +v.a, f: v.f, fx: +v.fx > 0 ? +v.fx : 0, src: v.src === 'ahorro' ? 'ahorro' : '', ts: +v.ts || 0 }); }
         else if (valid(v)) list.push(norm(d.id, v)); }
-      S.txs = list; S.debts = debts; S.goals = goals; S.pays = pays; S.meta = m; S.corte = c; S.pago = pg; S.linea = lin; S.tea = te; S.fx = fx; S.ready = true; S.cloud = true; cache(); render();
+      S.txs = list; S.debts = debts; S.goals = goals; S.pays = pays; S.fixed = fixed.sort((a, b) => (a.d || 7) - (b.d || 7)); S.meta = m; S.corte = c; S.pago = pg; S.linea = lin; S.tea = te; S.fx = fx; S.ready = true; S.cloud = true; cache(); render();
     }, e => { clearTimeout(timer); col = null; S.ready = true; S.cloud = false; toast('Se perdió la conexión con tu guardado; los cambios quedan en este dispositivo.'); render(); });
   } catch (e) { local(); }
 }
 function failed(e) { toast(e && e.code === 'quota_exceeded' ? 'Se llenó el espacio de guardado. Elimina movimientos antiguos para seguir.' : 'No se pudo guardar. Inténtalo de nuevo.'); }
-const KIND = { txs: '', debts: 'deuda', pays: 'pago', goals: 'meta' };
+const KIND = { txs: '', debts: 'deuda', pays: 'pago', goals: 'meta', fixed: 'fijo' };
 async function put(kind, o) {
   if (col) { try { const { id, ...body } = o; if (KIND[kind]) body.k = KIND[kind]; await col.doc(id).set(body); } catch (e) { failed(e); } return; }
   const i = S[kind].findIndex(t => t.id === o.id); if (i < 0) S[kind].push(o); else S[kind][i] = o; cache(); render();
@@ -512,7 +561,7 @@ function render() {
   // figures
   const pm = mShort(addM(k, -1));
   const dl = (a, b) => !b ? 'Sin datos de ' + pm : Math.abs(a - b) < 0.5 ? 'Igual que ' + pm : (a > b ? '▲ ' : '▼ ') + Math.abs(Math.round((a - b) / Math.abs(b) * 100)) + '% vs ' + pm;
-  const kp = [['Ingresos del mes', cur.i, dl(cur.i, prev.i)], ['Gastos del mes', cur.g, dl(cur.g, prev.g)], ['Ahorro del mes', cur.s, cur.i ? Math.round(cur.s / cur.i * 100) + '% de tus ingresos' : '—'], ['Disponible', disp, M ? 'Tras reservar ' + m0(M) + ' de meta' : 'Define una meta de ahorro']];
+  const kp = [['Ingresos del mes', cur.i, cur.ip > 0.5 ? 'Incluye ' + m0(cur.ip) + ' por llegar' : dl(cur.i, prev.i)], ['Gastos del mes', cur.g, dl(cur.g, prev.g)], ['Ahorro del mes', cur.s, cur.i ? Math.round(cur.s / cur.i * 100) + '% de tus ingresos' : '—'], ['Disponible', disp, M ? 'Tras reservar ' + m0(M) + ' de meta' : 'Define una meta de ahorro']];
   $('#kpis').innerHTML = kp.map(([l, v, d]) => `<div class="kpi"><span>${l}</span><b class="fig-n">${esc(money(v))}</b><small>${esc(d)}</small></div>`).join('');
 
   if (S.view === 'resumen') renderResumen(k, cur, M, disp);
@@ -537,8 +586,8 @@ function catRows(k, limit, withDelta) {
 
 function txRow(t) {
   const title = t.d || t.c || (t.t === 'g' ? 'Gasto' : 'Ingreso');
-  const sub = [t.d ? t.c : '', t.t === 'i' ? 'Ingreso' : t.p === 'tc' ? 'Tarjeta' : 'Gasto'].filter(Boolean).join(' · ');
-  return `<button class="tx ${t.t}" data-id="${esc(t.id)}"><span class="av" aria-hidden="true">${esc((t.c || '?').charAt(0).toUpperCase())}</span><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span class="amt">${t.t === 'g' ? '−' : '+'}${esc(money(t.a))}</span></button>`;
+  const sub = t.fix ? 'Ingreso fijo · ' + (t.soon ? 'por llegar' : 'contado automáticamente') : t.fid ? 'Ingreso fijo' : [t.d ? t.c : '', t.t === 'i' ? 'Ingreso' : t.p === 'tc' ? 'Tarjeta' : 'Gasto'].filter(Boolean).join(' · ');
+  return `<button class="tx ${t.t}${t.soon ? ' soon' : ''}" data-id="${esc(t.id)}"><span class="av" aria-hidden="true">${esc(((t.fix || t.fid) && t.d ? t.d : t.c || '?').charAt(0).toUpperCase())}</span><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span><span class="amt">${t.t === 'g' ? '−' : '+'}${esc(money(t.a))}</span></button>`;
 }
 const dayLabel = f => { const d = new Date(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8)); const s = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; return s.charAt(0).toUpperCase() + s.slice(1); };
 
@@ -565,7 +614,8 @@ function renderResumen(k, cur, M, disp) {
   }
   const gl = isDemo() ? [] : S.goals.filter(x => x.m1 <= k && k <= (x.f && mk(x.f) > x.m2 ? mk(x.f) : x.m2)), gn = $('#goalnow');
   gn.hidden = !gl.length;
-  if (gl.length) gn.innerHTML = '<h2>Tus metas este mes</h2>' + gl.map(x => { const tgt = x.mon * monthsIn(x.m1, x.m2).length, sv = goalSaved(x), inPlan = k >= x.m1 && k <= x.m2; return `<div class="kv"><span>${esc(x.n)}<small>${inPlan ? 'Separa ' + esc(money(x.mon)) + ' este mes · ' : ''}llevas ${esc(m0(sv))} de ${esc(m0(tgt))}${x.f && mk(x.f) === k ? ' · ' + esc(tripText(x)) : ''}</small></span><b class="amt">${esc(m0(sv))}</b></div>`; }).join('') + '<button class="link" data-go="metas">Ver mis metas →</button>';
+  if (gl.length) gn.innerHTML = '<h2>Tus metas este mes</h2>' + gl.map(x => { const tgt = x.tot, sv = goalSaved(x), inPlan = k >= x.m1 && k <= x.m2; return `<div class="kv"><span>${esc(x.n)}<small>${inPlan ? 'Separa ' + esc(money(goalNeed(x, k))) + ' este mes · ' : ''}llevas ${esc(m0(sv))} de ${esc(m0(tgt))}${x.f && mk(x.f) === k ? ' · ' + esc(tripText(x)) : ''}</small></span><b class="amt">${esc(m0(sv))}</b></div>`; }).join('') + '<button class="link" data-go="metas">Ver mis metas →</button>';
+  renderFixed(k);
   const c = $('#card');
   if (!S.corte) c.innerHTML = `<h2>Tarjeta de crédito</h2><p class="sub">Indica tu día de corte y tus consumos con tarjeta se contarán en el mes de su estado de cuenta.</p><button class="btn b-ok" data-act="corte">Definir día de corte</button>`;
   else {
@@ -595,6 +645,21 @@ function renderResumen(k, cur, M, disp) {
   $('#cats-top').innerHTML = catRows(k, 5, false);
   const last = sortTx(txs().filter(t => per(t) === k)).slice(0, 6);
   $('#last').innerHTML = last.length ? last.map(txRow).join('') : '<p class="empty">Nada por aquí todavía. Usa los botones + Gasto o + Ingreso.</p>';
+}
+
+function fixStatus(x, k) {
+  const real = S.txs.filter(t => t.fid === x.id && mk(t.f) === k), now = today();
+  if (real.length) { const a = real.reduce((s, t) => s + t.a, 0), f = real[0].f; return { a, t: (f > now ? 'Registrado para el ' : 'Llegó el ') + dShort(f) }; }
+  if (x.skip.includes(k)) return { a: 0, t: 'Este mes no llega', off: true };
+  const f = fixDate(x, k);
+  return { a: x.a, t: f > now ? 'Por llegar · ' + (x.d ? dShort(f) : 'inicios de ' + MESES[+k.slice(5) - 1]) : 'Contado automáticamente' };
+}
+function renderFixed(k) {
+  const el = $('#fixed'); if (isDemo()) { el.hidden = true; return; } el.hidden = false;
+  const list = S.fixed.filter(x => x.m1 <= k), tot = S.fixed.reduce((a, x) => a + x.a, 0);
+  if (!S.fixed.length) { el.innerHTML = `<h2>Ingresos fijos</h2><p class="sub">Agrega lo que te llega todos los meses (sueldo, mesada) y se contará solo en cada mes.</p><button class="btn b-ok" data-act="fix-new">+ Agregar ingreso fijo</button>`; return; }
+  const st = list.map(x => [x, fixStatus(x, k)]), got = st.reduce((a, [, s]) => a + s.a, 0);
+  el.innerHTML = `<h2>Ingresos fijos</h2><p class="sub" style="margin:0">${esc(money(tot))} cada mes${list.length ? ' · en ' + esc(MESES[+k.slice(5) - 1]) + ': ' + esc(money(got)) : ''}</p>` + (list.length ? st.map(([x, s]) => `<button class="kv btnrow" data-edit-fix="${esc(x.id)}"><span>${esc(x.n)}<small${s.off ? ' class="late"' : ''}>${esc(s.t)}</small></span><b class="amt">${esc(money(s.off ? x.a : s.a))}</b></button>`).join('') : '<p class="sub">Tus ingresos fijos empiezan después de este mes.</p>') + `<button class="link" data-act="fix-new">+ Agregar ingreso fijo</button>`;
 }
 
 function renderList() {
@@ -722,7 +787,7 @@ function renderCharts(k, cur) {
 }
 
 function renderHist() {
-  const ms = monthsWithData().reverse().map(k => ({ k, ...sums(k) })).filter(x => x.i || x.g || x.k === mk(today()));
+  const ms = monthsWithData().reverse().map(k => ({ k, ...sums(k) })).filter(x => x.k <= mk(today()) && (x.i || x.g || x.k === mk(today())));
   const closed = ms.filter(x => x.k < mk(today()) && x.i);
   const best = closed.slice().sort((a, b) => b.s - a.s)[0];
   $('#h-hist').textContent = best ? `Tu mejor mes fue ${mName(best.k)}: ahorraste ${m0(best.s)}` : 'Historial mensual';
@@ -861,22 +926,37 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 /* ---------- goals ---------- */
 const tripText = g => g.f ? (g.f2 ? 'del ' + dLong(g.f) + ' al ' + dLong(g.f2) : 'el ' + dLong(g.f)) : '';
 function renderGoals() {
-  const list = S.goals.slice().sort((a, b) => a.m2.localeCompare(b.m2)), now = mk(today());
-  $('#goal-sub').textContent = list.length ? 'Lo que ahorres en los meses de cada plan cuenta para su meta.' : 'Crea una meta (un viaje, una compra, un fondo) y reparte el ahorro en los meses que quieras.';
+  const list = S.goals.slice().sort((a, b) => a.m2.localeCompare(b.m2)), now = mk(today()), td = today();
+  $('#goal-sub').textContent = list.length ? 'Lo que ahorres en los meses de cada plan cuenta para su meta. Si un mes ahorras más o menos, los que quedan se ajustan solos.' : 'Crea una meta (un viaje, una compra, un fondo) y reparte el ahorro en los meses que quieras.';
   $('#goal-list').innerHTML = list.length ? list.map(g => {
-    const ms = monthsIn(g.m1, g.m2), tgt = g.mon * ms.length, sv = goalSaved(g), pc = Math.min(100, sv / tgt * 100);
+    const ms = monthsIn(g.m1, g.m2), plan = goalPlan(g), tgt = g.tot, sv = goalSaved(g), pc = Math.min(100, sv / tgt * 100);
     const minP = g.min ? (g.minCur === 'PEN' ? g.min : toPEN(g.min, g.minCur)) : null, alt = g.minCur !== 'PEN' && S.fx[g.minCur] > 0 ? g.minCur : '';
     const inC = v => alt ? ' (≈ ' + fmtC(Math.floor(v / S.fx[alt]), alt) + ')' : '';
-    let h = `<div class="panel"><h2>${esc(g.n)}</h2><p class="sub" style="margin:0">${g.f ? 'Fechas: ' + esc(tripText(g)) + ' · ' : ''}separas ${esc(money(g.mon))} al mes de ${esc(MESES[+g.m1.slice(5) - 1])} a ${esc(MESES[+g.m2.slice(5) - 1])}</p>`;
+    const eq = plan.every(x => Math.abs(x.need - plan[0].need) <= 1);
+    let h = `<div class="panel"><h2>${esc(g.n)}</h2><p class="sub" style="margin:0">${g.f ? 'Fechas: ' + esc(tripText(g)) + ' · ' : ''}juntas ${esc(m0(tgt))} de ${esc(MESES[+g.m1.slice(5) - 1])} a ${esc(MESES[+g.m2.slice(5) - 1])}${eq ? ', unos ' + esc(m0(plan[0].need)) + ' al mes' : ''}</p>`;
     h += `<p class="big">${esc(m0(sv))} <span class="sub" style="font:16px Inter,sans-serif">de ${esc(m0(tgt))}${esc(inC(tgt))}</span></p>`;
     h += `<div class="gbar"><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div>${minP && minP < tgt ? `<b style="left:${(minP / tgt * 100).toFixed(1)}%"></b><span style="left:${Math.min(85, Math.max(15, minP / tgt * 100)).toFixed(1)}%">Mínimo ${esc(fmtC(g.min, g.minCur))}</span>` : ''}</div>`;
-    h += ms.map(m => {
-      const su = sums(m), inc = su.i, st = m < now ? (su.s >= g.mon ? 'Cumplido: ahorraste ' + money(Math.max(0, su.s)) : 'Ahorraste ' + money(Math.max(0, su.s)) + ' de ' + money(g.mon)) : m === now ? 'En curso · llevas ' + money(Math.max(0, su.s)) + ' ahorrado' : inc ? 'Ingresos registrados ' + money(inc) + ' · te quedarían ' + money(inc - g.mon) + ' para gastar' : 'Aún no registras tus ingresos de este mes';
-      const trip = g.f && mk(g.f) === m ? ' · tu viaje empieza el ' + dShort(g.f) : '';
-      return `<div class="kv"><span>${esc(mLong(m))}<small${m > now && inc && inc - g.mon < 300 ? ' class="late"' : ''}>${esc(st + trip)}</small></span><b class="amt">${esc(money(g.mon))}</b></div>`;
+    h += plan.map(({ m, need }) => {
+      const su = sums(m), sm = gSav(g, m), left = su.i - su.g - need;
+      let st;
+      if (m < now) st = sm >= need ? 'Cumplido: separaste ' + money(sm) : 'Separaste ' + money(sm) + ' de ' + money(need) + ' · lo que faltó se reparte en los meses que quedan';
+      else if (m === now) st = 'En curso · ' + (su.ip > 0.5 ? 'si no gastas más, separarías ' + money(sm) + ' (te faltan llegar ' + money(su.ip) + ')' : 'llevas ' + money(sm) + ' separado');
+      else st = su.i ? 'Te entran ' + money(su.i) + ' · tras separar, te quedan ' + money(left) + ' para tus gastos del mes' : 'Aún no hay ingresos registrados en este mes';
+      const trip = g.f && mk(g.f) === m ? ' · viajas el ' + dShort(g.f) : '';
+      return `<div class="kv"><span>${esc(mLong(m))}<small${m > now && su.i && left < 500 ? ' class="late"' : ''}>${esc(st + trip)}</small></span><b class="amt">${esc(money(need))}</b></div>`;
     }).join('');
-    if (minP) h += `<div class="box ok"><b>${sv >= minP ? 'Ya tienes el mínimo para tu viaje' : 'Mínimo: ' + esc(fmtC(g.min, g.minCur)) + (g.minCur !== 'PEN' ? ' (≈ ' + esc(m0(Math.ceil(minP))) + ')' : '')}</b><br><span class="sub" style="margin:0">Con el plan completo llegas a ${esc(m0(tgt))}${esc(inC(tgt))}${minP < tgt ? ', ' + esc(m0(tgt - minP)) + ' más que el mínimo' : ''}.${alt ? ' Calculado a S/ ' + S.fx[alt].toFixed(2) + ' por ' + CUR[alt] + '.' : ''}</span></div>`;
-    else if (g.minCur !== 'PEN' && !(S.fx[g.minCur] > 0)) h += `<p class="sub">Agrega el tipo de cambio en una deuda en ${CUR[g.minCur]} para ver el mínimo en soles.</p>`;
+    // what is in hand when leaving, and what arrives during the trip
+    if (g.f && ms.includes(mk(g.f)) && g.f >= td) {
+      const tk = mk(g.f), before = plan.filter(x => x.m < tk).reduce((a, x) => a + (x.m < now ? gSav(g, x.m) : x.need), 0);
+      const inc = txs().filter(t => t.t === 'i' && mk(t.f) === tk).sort((a, b) => a.f.localeCompare(b.f));
+      const pre = inc.filter(t => t.f < g.f), dur = inc.filter(t => t.f >= g.f && t.f <= (g.f2 || g.f)), post = inc.filter(t => t.f > (g.f2 || g.f));
+      const nm = a => a.map(t => money(t.a) + ' de ' + incName(t)).join(', ');
+      h += `<div class="box ok"><b>Al salir el ${esc(dShort(g.f))} tendrías ${esc(m0(before))} ya separados${esc(inC(before))}</b><br><span class="sub" style="margin:0">Es lo de ${esc(plan.filter(x => x.m < tk).map(x => MESES[+x.m.slice(5) - 1]).join(' y ') || 'los meses anteriores')}. Los ${esc(m0(goalNeed(g, tk)))} de ${esc(MESES[+tk.slice(5) - 1])} salen de lo que te entra ese mes${pre.length ? ': antes de viajar, ' + esc(nm(pre)) : ''}${dur.length ? '; mientras estás allá, ' + esc(nm(dur)) : ''}${post.length ? '; después del viaje, ' + esc(nm(post)) : ''}.</span></div>`;
+    }
+    const used = tripSpent(g);
+    if (used > 0.004) h += `<div class="box"><b>Gastado en el viaje: ${esc(money(used))}</b><br><span class="sub" style="margin:0">${used <= tgt ? 'Te quedan ' + esc(money(tgt - used)) + ' de los ' + esc(m0(tgt)) + ' de tu meta.' : 'Pasaste tu meta por ' + esc(money(used - tgt)) + '.'} Cuentan los gastos con fecha ${esc(tripText(g))}.</span></div>`;
+    if (minP) h += `<div class="box ok"><b>${sv >= minP ? 'Ya tienes el mínimo' : 'Mínimo: ' + esc(fmtC(g.min, g.minCur)) + (g.minCur !== 'PEN' ? ' (≈ ' + esc(m0(Math.ceil(minP))) + ')' : '')}</b><br><span class="sub" style="margin:0">Con el plan completo llegas a ${esc(m0(tgt))}${esc(inC(tgt))}${minP < tgt ? ', ' + esc(m0(tgt - minP)) + ' más que el mínimo' : ''}.${alt ? ' Calculado a S/ ' + S.fx[alt].toFixed(2) + ' por ' + CUR[alt] + '.' : ''}</span></div>`;
+    else if (alt) h += `<p class="sub" style="margin:10px 0 0">Calculado a S/ ${S.fx[alt].toFixed(2)} por ${CUR[alt]}.</p>`;
     h += `<button class="link" data-edit-goal="${esc(g.id)}">Editar meta</button></div>`;
     return h;
   }).join('') : '';
@@ -886,15 +966,15 @@ function openGoal(g) {
   gEd = g ? { ...g } : { id: rid('g'), ts: Date.now(), isNew: true, minCur: 'USD' };
   $('#gs-title').textContent = g ? 'Editar meta' : 'Nueva meta de ahorro';
   const nx = addM(mk(today()), 1);
-  $('#gs-name').value = g ? g.n : ''; $('#gs-mon').value = g ? g.mon : ''; $('#gs-m1').value = g ? g.m1 : nx; $('#gs-m2').value = g ? g.m2 : addM(nx, 2);
+  $('#gs-name').value = g ? g.n : ''; $('#gs-mon').value = g ? g.tot : ''; $('#gs-m1').value = g ? g.m1 : nx; $('#gs-m2').value = g ? g.m2 : addM(nx, 2);
   $('#gs-f').value = g ? g.f : ''; $('#gs-f2').value = g ? g.f2 : ''; $('#gs-min').value = g && g.min ? g.min : '';
   $('#gs-err').textContent = ''; $('#gs-del').hidden = !g; $('#gs-sp').hidden = !!g; gsCur(); show('#gs', '#gs-name');
 }
 function gsCur() {
   document.querySelectorAll('#gs-cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === gEd.minCur));
-  const mon = parseAmt($('#gs-mon').value), m1 = $('#gs-m1').value, m2 = $('#gs-m2').value;
-  const n = /^\d{4}-\d{2}$/.test(m1) && /^\d{4}-\d{2}$/.test(m2) && m1 <= m2 ? monthsIn(m1, m2).length : 0, fx = S.fx[gEd.minCur];
-  $('#gs-hint').textContent = mon > 0 && n ? n + ' mes' + (n > 1 ? 'es' : '') + ' × ' + money(mon) + ' = ' + money(mon * n) + (gEd.minCur !== 'PEN' && fx > 0 ? ' ≈ ' + fmtC(Math.floor(mon * n / fx), gEd.minCur) + ' (a S/ ' + fx.toFixed(2) + ')' : '') : '';
+  const tot = parseAmt($('#gs-mon').value), m1 = $('#gs-m1').value, m2 = $('#gs-m2').value;
+  const ms = /^\d{4}-\d{2}$/.test(m1) && /^\d{4}-\d{2}$/.test(m2) && m1 <= m2 ? monthsIn(m1, m2) : [], fx = S.fx[gEd.minCur], sp = ms.length && tot > 0 ? split(tot, ms.length) : [];
+  $('#gs-hint').textContent = sp.length ? 'Separa ' + ms.map((m, i) => money(sp[i]) + ' en ' + MESES[+m.slice(5) - 1]).join(', ') + (gEd.minCur !== 'PEN' && fx > 0 ? ' · total ≈ ' + fmtC(Math.floor(tot / fx), gEd.minCur) + ' (a S/ ' + fx.toFixed(2) + ')' : '') + '.' : '';
 }
 $('#gs-cur').addEventListener('click', e => { const b = e.target.closest('button'); if (b && gEd) { gEd.minCur = b.dataset.cur; gsCur(); } });
 ['#gs-mon', '#gs-m1', '#gs-m2'].forEach(id => $(id).addEventListener('input', () => gEd && gsCur()));
@@ -903,12 +983,32 @@ $('#gsf').addEventListener('submit', e => {
   const n = $('#gs-name').value.trim().slice(0, 40), mon = parseAmt($('#gs-mon').value), m1 = $('#gs-m1').value.trim(), m2 = $('#gs-m2').value.trim(), f = $('#gs-f').value, f2 = $('#gs-f2').value, min = $('#gs-min').value.trim() ? parseAmt($('#gs-min').value) : 0;
   const ym = /^\d{4}-\d{2}$/, ymd = /^\d{4}-\d{2}-\d{2}$/;
   if (!n) { $('#gs-err').textContent = 'Escribe para qué ahorras.'; return; }
-  if (!(mon > 0)) { $('#gs-err').textContent = 'Escribe cuánto vas a separar cada mes.'; return; }
+  if (!(mon > 0)) { $('#gs-err').textContent = 'Escribe cuánto quieres juntar.'; return; }
   if (!ym.test(m1) || !ym.test(m2) || m1 > m2) { $('#gs-err').textContent = 'Revisa los meses (formato 2027-01).'; return; }
   if ((f && !ymd.test(f)) || (f2 && !ymd.test(f2)) || !(min >= 0)) { $('#gs-err').textContent = 'Revisa las fechas y el monto mínimo.'; return; }
-  const o = { id: gEd.id, n, mon, m1, m2, f, f2, min, minCur: gEd.minCur, ts: gEd.ts }, isNew = gEd.isNew; closeSheet(); put('goals', o); toast(isNew ? 'Meta creada' : 'Meta actualizada');
+  const o = { id: gEd.id, n, tot: mon, m1, m2, f, f2, min, minCur: gEd.minCur, ts: gEd.ts }, isNew = gEd.isNew; closeSheet(); put('goals', o); toast(isNew ? 'Meta creada' : 'Meta actualizada');
 });
 $('#gs-del').addEventListener('click', () => { const g = S.goals.find(x => x.id === gEd.id); closeSheet(); if (!g) return; del('goals', g.id); toast('Meta eliminada', () => put('goals', g)); });
+
+/* ---------- fixed incomes ---------- */
+let fEd = null;
+$('#fs-day').innerHTML = '<option value="0">Primera semana</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">Día ${i + 1}</option>`).join('');
+function openFix(x) {
+  fEd = x ? { ...x } : { id: rid('f'), ts: Date.now(), skip: [], isNew: true };
+  $('#fs-title').textContent = x ? 'Editar ingreso fijo' : 'Nuevo ingreso fijo';
+  $('#fs-name').value = x ? x.n : ''; $('#fs-amt').value = x ? x.a : ''; $('#fs-day').value = x ? x.d : 28; $('#fs-m1').value = x ? x.m1 : mk(today());
+  $('#fs-err').textContent = ''; $('#fs-del').hidden = !x; $('#fs-sp').hidden = !!x; show('#fs', '#fs-name');
+}
+$('#fsf').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#fs-name').value.trim().slice(0, 30), a = parseAmt($('#fs-amt').value), d = +$('#fs-day').value || 0, m1 = $('#fs-m1').value.trim();
+  if (!n) { $('#fs-err').textContent = 'Escribe de dónde viene.'; return; }
+  if (!(a > 0)) { $('#fs-err').textContent = 'Escribe el monto que te llega cada mes.'; return; }
+  if (!/^\d{4}-\d{2}$/.test(m1)) { $('#fs-err').textContent = 'Revisa el mes (formato 2027-01).'; return; }
+  const o = { id: fEd.id, n, a, d, m1, skip: fEd.skip || [], ts: fEd.ts }, isNew = fEd.isNew; closeSheet(); put('fixed', o); toast(n + ': ' + money(a) + ' ' + fixWhen(o) + (isNew ? ' · agregado' : ' · actualizado'));
+});
+$('#fs-del').addEventListener('click', () => { const x = S.fixed.find(y => y.id === fEd.id); closeSheet(); if (!x) return; del('fixed', x.id); toast('Ingreso fijo eliminado', () => put('fixed', x)); });
+const skipFix = (fid, k) => { const x = S.fixed.find(y => y.id === fid); if (x && !x.skip.includes(k)) put('fixed', { ...x, skip: x.skip.concat(k) }); return x; };
 
 /* ---------- entry sheet ---------- */
 let ed = null, lastFocus = null;
@@ -917,11 +1017,13 @@ function openSheet(t, tx) {
   if (isDemo() && tx) return toast('Es un ejemplo. Registra tus propios movimientos para editarlos.');
   lastFocus = document.activeElement;
   const k = S.month, nk = mk(today());
-  ed = tx ? { ...tx } : { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, a: '', c: '', d: '', f: k === nk ? today() : k + '-01', ts: Date.now(), isNew: true };
+  ed = tx ? { ...tx } : { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, a: '', c: '', d: '', fid: '', f: k === nk ? today() : k + '-01', ts: Date.now(), isNew: true };
+  if (tx && tx.fix) ed = { id: rid('t'), t: 'i', a: tx.a, c: 'Otros', d: tx.d, fid: tx.fix, f: tx.f > today() || mk(tx.f) !== mk(today()) ? tx.f : today(), ts: Date.now(), isNew: true, virt: k };
   ed.p = tx ? (tx.p || '') : ls.get('fin.pay', S.corte ? 'tc' : '');
   $('#f-amt').value = tx ? String(tx.a) : '';
   $('#f-desc').value = ed.d; $('#f-date').value = ed.f; $('#f-err').textContent = '';
   $('#f-del').hidden = !tx; $('#f-sp').hidden = !!tx;
+  $('#f-del').textContent = ed.virt || ed.fid ? 'No llegó este mes' : 'Eliminar';
   sheetType();
   $('#ov').hidden = false;
   setTimeout(() => $('#f-amt').focus(), 30);
@@ -934,6 +1036,8 @@ function sheetType() {
   $('#f-ok').textContent = ed.t === 'g' ? 'Guardar gasto' : 'Guardar ingreso';
   $('#f-ok').classList.toggle('g', ed.t === 'g');
   $('#f-paybox').hidden = ed.t !== 'g';
+  $('#f-fixbox').hidden = ed.t !== 'i' || !S.fixed.length;
+  $('#f-fix').innerHTML = S.fixed.map(x => `<button type="button" data-fid="${esc(x.id)}" aria-pressed="${x.id === ed.fid}">${esc(x.n)}</button>`).join('') + `<button type="button" data-fid="" aria-pressed="${!ed.fid}">No, es otro</button>`;
   document.querySelectorAll('#f-pay button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === ed.p));
   hint();
 }
@@ -943,11 +1047,13 @@ function hint() {
     if (!S.corte) h = 'Define tu día de corte en el Resumen para ordenar los consumos por ciclo.';
     else if (/^\d{4}-\d{2}-\d{2}$/.test(f)) { const pm = per({ p: 'tc', f }); h = (pm !== mk(f) ? 'Es después del corte (día ' + cut(mk(f)) + '): ' : '') + 'se cuenta en ' + mName(pm) + '.'; }
   }
+  if (ed && ed.t === 'i' && ed.fid) { const x = S.fixed.find(y => y.id === ed.fid); if (x) h = (ed.virt ? 'Se cuenta solo cada mes (' + money(x.a) + ', ' + fixWhen(x) + '). Si este mes llegó otro monto u otra fecha, cámbialo y guarda.' : 'Ingreso fijo: reemplaza al automático de ' + mName(mk($('#f-date').value || today())) + '.'); }
   $('#f-hint').textContent = h;
 }
 $('#f-pay').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.p = b.dataset.p; ls.set('fin.pay', ed.p); sheetType(); } });
 $('#f-date').addEventListener('input', hint);
-function closeSheet() { document.querySelectorAll('.ov').forEach(o => o.hidden = true); ed = null; dEd = null; pEd = null; gEd = null; if (lastFocus) lastFocus.focus(); }
+$('#f-fix').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !ed) return; ed.fid = b.dataset.fid; const x = S.fixed.find(y => y.id === ed.fid); if (x) { if (!$('#f-amt').value) $('#f-amt').value = x.a; if (!$('#f-desc').value) $('#f-desc').value = x.n; } sheetType(); });
+function closeSheet() { document.querySelectorAll('.ov').forEach(o => o.hidden = true); ed = null; dEd = null; pEd = null; gEd = null; fEd = null; if (lastFocus) lastFocus.focus(); }
 $('#f-type').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.t = b.dataset.t; if (!(ed.t === 'g' ? CATS : ORIG).includes(ed.c)) ed.c = ''; sheetType(); } });
 $('#f-cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b && ed) { ed.c = ed.c === b.dataset.c ? '' : b.dataset.c; sheetType(); } });
 $('#f').addEventListener('submit', e => {
@@ -956,13 +1062,16 @@ $('#f').addEventListener('submit', e => {
   if (!(a > 0)) { $('#f-err').textContent = 'Escribe un monto mayor que cero.'; $('#f-amt').focus(); return; }
   const f = /^\d{4}-\d{2}-\d{2}$/.test($('#f-date').value) ? $('#f-date').value : today();
   const tx = { id: ed.id, t: ed.t, a, c: ed.c || 'Otros', d: $('#f-desc').value.trim().slice(0, 80), f, p: ed.t === 'g' ? ed.p : '', ts: ed.ts || Date.now() };
+  if (ed.t === 'i' && ed.fid) tx.fid = ed.fid;
   const wasNew = ed.isNew; closeSheet(); putTx(tx);
   if (per(tx) !== S.month) { S.month = per(tx); render(); }
   toast((tx.t === 'g' ? 'Gasto' : 'Ingreso') + ' de ' + money(a) + (wasNew ? ' registrado' : ' actualizado'));
 });
 $('#f-del').addEventListener('click', () => {
+  if (ed.virt) { const fid = ed.fid, k = mk(ed.f); closeSheet(); const x = skipFix(fid, k); if (x) toast(x.n + ': no se cuenta en ' + mName(k), () => put('fixed', x)); return; }
   const tx = S.txs.find(t => t.id === ed.id); closeSheet(); if (!tx) return;
-  delTx(tx.id); toast((tx.t === 'g' ? 'Gasto' : 'Ingreso') + ' eliminado', () => putTx(tx));
+  delTx(tx.id); const x = tx.fid ? skipFix(tx.fid, mk(tx.f)) : null;
+  toast((tx.t === 'g' ? 'Gasto' : 'Ingreso') + ' eliminado', () => { putTx(tx); if (x) put('fixed', x); });
 });
 $('#f-cancel').addEventListener('click', closeSheet);
 $('#m-cancel').addEventListener('click', closeSheet);
@@ -983,6 +1092,8 @@ function toast(msg, undo) {
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'); if (a) return openSheet(a.dataset.add);
   if (e.target.closest('[data-act=goal-new]')) return openGoal(null);
+  if (e.target.closest('[data-act=fix-new]')) return openFix(null);
+  const ef = e.target.closest('[data-edit-fix]'); if (ef) return openFix(S.fixed.find(x => x.id === ef.dataset.editFix));
   const eg = e.target.closest('[data-edit-goal]'); if (eg) return openGoal(S.goals.find(x => x.id === eg.dataset.editGoal));
   if (e.target.closest('[data-act=debt-new]')) return openDebt(null);
   const ed2 = e.target.closest('[data-edit-debt]'); if (ed2) return openDebt(S.debts.find(x => x.id === ed2.dataset.editDebt));
