@@ -44,5 +44,5 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `plan-de-publicacion-feedback.png` / `.pdf` — calendario de publicación (11 al 23 de enero)
 - `poster-semana-del-feedback.png`, `poster-prepara-tu-feedback.png`, `poster-como-recibir-feedback.png`, `poster-como-dar-feedback.png` — posters (2160 × 2700 px)
 - `historia-empieza-semana-feedback.png`, `historia-ultimos-dias.png` — historias (2160 × 3840 px)
-- `video-semana-del-feedback.mp4` — video vertical de 45 s con música (versión 4) y `video-portada.jpg`
+- `video-semana-del-feedback.mp4` — video vertical de 45 s con música (versión 2) y `video-portada.jpg`
 - Fuentes: `flyer-inicio.html`, `feedback-piezas.html`, `video-feedback.html`, `plan-feedback.html`
