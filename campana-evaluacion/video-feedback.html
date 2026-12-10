@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video Semana del Feedback</title>
+<link rel="stylesheet" href="campana.css">
+<style>
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D1427; }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: linear-gradient(180deg, #0D1427 0%, #0B2244 55%, #0A3A72 100%); }
+  #wm { position: absolute; right: -300px; top: 260px; width: 1000px; opacity: .07; }
+  .logo { position: absolute; left: 80px; top: 90px; height: 44px; }
+  .prog { position: absolute; left: 80px; right: 80px; bottom: 90px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.15); }
+  .prog i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--red); width: 0; }
+
+  .scene { position: absolute; left: 80px; right: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .a { opacity: 0; will-change: transform, opacity; }
+
+  .ey { font-size: 28px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: var(--sky); }
+  .t1 { font-size: 124px; font-weight: 900; line-height: 1; letter-spacing: -.015em; }
+  .t2 { font-size: 92px; font-weight: 900; line-height: 1.04; letter-spacing: -.01em; }
+  .t3 { font-size: 64px; font-weight: 900; line-height: 1.1; }
+  .tx { font-size: 40px; line-height: 1.4; color: #D6E2F0; }
+  .tx b { color: #fff; font-weight: 900; }
+
+  /* Escena 2: barras 50/50 */
+  .bar { margin-top: 26px; }
+  .bar .lab { display: flex; justify-content: space-between; align-items: baseline; font-size: 40px; font-weight: 900; }
+  .bar .lab b { font-size: 76px; color: var(--sky); }
+  .bar .trk { margin-top: 12px; height: 26px; border-radius: 26px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .bar .trk i { display: block; height: 100%; width: 0; border-radius: 26px; background: var(--sky); }
+  .bar.k .trk i { background: #fff; }
+
+  /* Escena 3: competencias */
+  .comp { display: flex; align-items: center; gap: 26px; margin-top: 18px; padding: 24px 30px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(149,201,225,.3); }
+  .comp .num { width: 64px; height: 64px; font-size: 28px; background: var(--sky); color: var(--navy); }
+  .comp p { font-size: 38px; font-weight: 900; }
+
+  /* Escena 4: escala */
+  .nums { display: flex; justify-content: space-between; margin-top: 60px; }
+  .nums div { width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center; font-size: 84px; font-weight: 900; background: rgba(255,255,255,.1); border: 2px solid rgba(149,201,225,.4); }
+  .nums .hi { background: var(--sky); color: var(--navy); border-color: var(--sky); }
+  .labs { display: flex; justify-content: space-between; margin-top: 18px; }
+  .labs span { width: 160px; text-align: center; font-size: 22px; font-weight: 700; color: var(--sky); }
+
+  /* Escena 5: quién participa */
+  .who { display: flex; gap: 28px; align-items: center; margin-top: 26px; padding: 32px 34px; border-radius: 26px; background: #fff; color: var(--ink); }
+  .who .ic { flex: none; width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center; background: var(--sky-2); color: var(--blue); }
+  .who .ic svg { width: 52px; height: 52px; }
+  .who p { font-size: 36px; line-height: 1.3; color: var(--ink-2); }
+  .who p b { color: var(--ink); font-weight: 900; }
+
+  /* Escena 6: calendario */
+  .vcal { align-self: center; width: 720px; margin-top: 60px; }
+  .vcal .head { font-size: 30px; }
+  .vcal .days { font-size: 260px; }
+  .vcal .wk { font-size: 26px; }
+  .vcal .what { font-size: 44px; }
+  .vcal .rings { position: absolute; top: -22px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 150px; z-index: 2; }
+  .vcal .rings i { width: 20px; height: 54px; border-radius: 12px; background: linear-gradient(90deg, #7F8DA3, #E6ECF3 45%, #75849A); }
+  .vcal { position: relative; overflow: visible; }
+  .vcal .clip { border-radius: 24px; overflow: hidden; }
+
+  /* Escena 7: cierre */
+  .endlogo { width: 560px; align-self: center; }
+  .center { text-align: center; }
+  .pill { align-self: center; margin-top: 46px; padding: 18px 36px; border-radius: 999px; border: 2px solid var(--sky); font-size: 30px; font-weight: 900; letter-spacing: .14em; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img id="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+  <img class="logo" id="tl" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone">
+
+    <!-- 1 · Apertura -->
+  <div class="scene">
+    <p class="ey a" data-in="0.3" data-out="5.4" data-fx="up">Después de la evaluación</p>
+    <p class="t1 a" data-in="0.7" data-out="5.4" data-fx="up" style="margin-top:28px">Semana del</p>
+    <p class="t1 a sky" data-in="1.1" data-out="5.4" data-fx="up">Feedback</p>
+    <p class="tx a" data-in="2.2" data-out="5.4" data-fx="up" style="margin-top:40px">Del <b>18 al 23 de enero</b></p>
+  </div>
+  <!-- 2 · Qué es -->
+  <div class="scene">
+    <p class="ey a" data-in="5.7" data-out="12.4" data-fx="up">¿De qué se trata?</p>
+    <p class="t2 a" data-in="6.0" data-out="12.4" data-fx="up" style="margin-top:28px;margin-bottom:20px">Una conversación <span class="sky">con tu líder</span> sobre tu evaluación</p>
+    <div class="who a" data-in="7.3" data-out="12.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l5.4 11 12.1 1.8-8.8 8.5 2.1 12L24 33.6 13.2 39.3l2.1-12-8.8-8.5L18.6 17z"/></svg></span><p><b>Lo que hiciste bien</b></p></div>
+    <div class="who a" data-in="8.1" data-out="12.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36l12-12 8 8 12-14"/><path d="M30 18h10v10"/></svg></span><p><b>En qué puedes crecer</b></p></div>
+    <div class="who a" data-in="8.9" data-out="12.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h24M26 14l10 10-10 10"/></svg></span><p><b>Tus próximos pasos</b></p></div>
+  </div>
+  <!-- 3 · Prepárate -->
+  <div class="scene">
+    <p class="ey a" data-in="12.7" data-out="19.4" data-fx="up">Antes de la conversación</p>
+    <p class="t2 a" data-in="13.0" data-out="19.4" data-fx="up" style="margin-top:28px;margin-bottom:20px">Prepara <span class="sky">tu feedback</span></p>
+    <div class="who a" data-in="13.8" data-out="19.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M17 16h14M17 24h14M17 32h8"/></svg></span><p>Revisa tu <b>autoevaluación</b> y tus resultados.</p></div>
+    <div class="who a" data-in="14.6" data-out="19.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h16v10a8 8 0 0 1-16 0z"/><path d="M16 12H9a6 6 0 0 0 7 8M32 12h7a6 6 0 0 1-7 8M24 26v8M17 42h14M19 34h10v8H19z"/></svg></span><p>Anota <b>2 logros</b> de este año.</p></div>
+    <div class="who a" data-in="15.4" data-out="19.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36l12-12 8 8 12-14"/><path d="M30 18h10v10"/></svg></span><p>Elige <b>1 aspecto</b> en el que quieras crecer.</p></div>
+    <div class="who a" data-in="16.2" data-out="19.4" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V28M24 34v.5"/></svg></span><p>Lleva <b>tus preguntas.</b></p></div>
+  </div>
+  <!-- 4 · Recibir -->
+  <div class="scene">
+    <p class="ey a" data-in="19.7" data-out="25.9" data-fx="up">Para todos</p>
+    <p class="t2 a" data-in="20.0" data-out="25.9" data-fx="up" style="margin-top:28px;margin-bottom:20px">Cómo <span class="sky">recibir</span> feedback</p>
+    <div class="who a" data-in="20.8" data-out="25.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20a10 10 0 1 1 20 0c0 6-6 8-6 14a6 6 0 0 1-12 0"/><path d="M22 20a4 4 0 0 1 8 0"/></svg></span><p><b>Escucha</b> con apertura.</p></div>
+    <div class="who a" data-in="21.5" data-out="25.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 6v-6a4 4 0 0 1-3-4z"/></svg></span><p><b>Pregunta</b> para entender.</p></div>
+    <div class="who a" data-in="22.2" data-out="25.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25l8 8 16-18"/></svg></span><p><b>Acuerda</b> acciones concretas.</p></div>
+  </div>
+  <!-- 5 · Dar -->
+  <div class="scene">
+    <p class="ey a" data-in="26.2" data-out="32.9" data-fx="up">Para líderes</p>
+    <p class="t2 a" data-in="26.5" data-out="32.9" data-fx="up" style="margin-top:28px;margin-bottom:20px">Cómo <span class="sky">dar</span> feedback</p>
+    <div class="who a" data-in="27.3" data-out="32.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22l8-14c3 0 5 2 4 6l-2 6h12a4 4 0 0 1 4 4.6l-2 12A4 4 0 0 1 34 40H14z"/><path d="M6 22h8v18H6z"/></svg></span><p><b>Reconoce</b> lo que va bien.</p></div>
+    <div class="who a" data-in="28.0" data-out="32.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg></span><p>Habla de <b>hechos y comportamientos.</b></p></div>
+    <div class="who a" data-in="28.7" data-out="32.9" data-fx="left"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h24M26 14l10 10-10 10"/></svg></span><p>Cierra con <b>1 o 2 acciones claras.</b></p></div>
+  </div>
+  <!-- 6 · Fecha -->
+  <div class="scene">
+    <p class="ey a center" data-in="33.2" data-out="39.4" data-fx="up">Agenda tu conversación</p>
+    <div class="vcal a" data-in="33.6" data-out="39.4" data-fx="drop">
+      <div class="rings"><i></i><i></i></div>
+      <div class="cal clip"><div class="head">ENERO 2027</div><div class="days" style="font-size:220px">18<span>–</span>23</div><div class="wk">Semana del Feedback</div><div class="what">Conversa con tu líder</div></div>
+    </div>
+    <p class="tx a center" data-in="35.0" data-out="39.4" data-fx="up" style="margin-top:70px">Una conversación honesta<br>nos ayuda a <b>crecer.</b></p>
+  </div>
+  <!-- 7 · Cierre -->
+  <div class="scene">
+    <img class="endlogo a" data-in="39.7" data-out="46" data-fx="pop" src="../assets/logo-cornerstone-vertical-blanco.png" alt="Cornerstone">
+    <p class="t3 a center" data-in="40.3" data-out="46" data-fx="up" style="margin-top:90px">El feedback nos ayuda<br>a <span class="sky">crecer juntos</span></p>
+    <p class="pill a" data-in="41.2" data-out="46" data-fx="up">18 AL 23 DE ENERO</p>
+  </div>
+
+  <div class="prog"><i id="pg"></i></div>
+</div>
+
+<script>
+const DUR = 45;
+const els = [...document.querySelectorAll('.a')];
+const grows = [...document.querySelectorAll('.grow')];
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+window.setTime = function (t) {
+  for (const el of els) {
+    const i = +el.dataset.in, o = +el.dataset.out, fx = el.dataset.fx;
+    const e = ease((t - i) / 0.6);
+    const out = Math.min(Math.max((o - t) / 0.4, 0), 1);
+    el.style.opacity = t < i ? 0 : e * out;
+    let tr = '';
+    if (fx === 'up') tr = `translateY(${(1 - e) * 60 - (1 - out) * 30}px)`;
+    else if (fx === 'left') tr = `translateX(${(1 - e) * -90}px)`;
+    else if (fx === 'pop') tr = `scale(${0.6 + 0.4 * e})`;
+    else if (fx === 'drop') tr = `translateY(${(1 - e) * -240}px) rotate(${-2 * e}deg)`;
+    el.style.transform = tr;
+  }
+  for (const g of grows) g.style.width = ease((t - +g.dataset.in) / 1.2) * +g.dataset.w + '%';
+  document.getElementById('wm').style.transform = `rotate(${t * 0.6}deg) scale(${1 + t * 0.004})`;
+  document.getElementById('tl').style.opacity = 1 - Math.min(Math.max((t - 39.2) / 0.5, 0), 1);
+  document.getElementById('pg').style.width = Math.min(t / DUR, 1) * 100 + '%';
+};
+window.setTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de publicación · Semana del Feedback</title>
+<link rel="stylesheet" href="campana.css">
+<style>
+  /* 1920 × 1080: calendario de cuatro semanas, una fila por semana y una columna por día hábil */
+  body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  .page { position: relative; width: 1920px; height: 1080px; background: var(--bg); }
+  .hdr { position: relative; height: 250px; padding: 48px 80px 0; color: #fff; overflow: hidden; background: linear-gradient(180deg, #0D1427 0%, #0B2244 60%, #0A3A72 100%); }
+  .hdr .mark { width: 620px; right: -120px; top: -120px; }
+  .hdr .wave { bottom: -1px; height: 70px; }
+  .hdr .row { position: relative; display: flex; align-items: flex-start; justify-content: space-between; }
+  .hdr img.logo { height: 36px; }
+  .hdr h1 { margin-top: 22px; font-size: 46px; white-space: nowrap; font-weight: 900; line-height: 1.05; }
+  .hdr h1 span { color: var(--sky); }
+  .facts { display: flex; gap: 14px; margin-top: 4px; }
+  .facts span { white-space: nowrap; padding: 10px 20px; border-radius: 999px; border: 2px solid rgba(149,201,225,.55); font-size: 19px; font-weight: 900; }
+
+  .grid { position: absolute; left: 80px; right: 80px; top: 238px; bottom: 78px; display: grid; grid-template-columns: 170px repeat(5, 1fr); grid-template-rows: 44px repeat(2, 1fr); gap: 10px; }
+  .dh { align-self: end; font-size: 17px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding-left: 6px; }
+  .wk { display: flex; flex-direction: column; justify-content: center; padding-right: 8px; }
+  .wk b { font-size: 15px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .wk p { margin-top: 4px; font-size: 21px; font-weight: 900; line-height: 1.2; }
+  .wk small { margin-top: 6px; font-size: 16px; color: var(--mute); line-height: 1.3; }
+  .wk.key b { color: var(--red); }
+
+  .cell { position: relative; border-radius: 16px; background: #fff; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; justify-content: center; }
+  .cell.pub { padding-top: 40px; }
+  .cell .d { position: absolute; left: 14px; top: 10px; font-size: 17px; font-weight: 900; color: var(--mute); }
+  .cell.empty { background: rgba(255,255,255,.45); }
+  .cell.pause { background: repeating-linear-gradient(135deg, #E6ECF3 0 10px, #EEF2F7 10px 20px); align-items: center; justify-content: center; }
+  .cell.pause p { font-size: 18px; font-weight: 900; color: var(--mute); text-align: center; }
+  .cell.pub { box-shadow: 0 10px 22px -18px rgba(13,20,39,.5); border: 2px solid transparent; }
+  .cell.pub.hot { border-color: var(--red); }
+  .cell img.th { flex: none; width: 136px; height: 170px; object-fit: cover; border-radius: 8px; margin-top: 14px; }
+  .cell img.th.v { width: 96px; height: 170px; }
+  .cell .info { margin-top: 14px; min-width: 0; }
+  .cell .info p { font-size: 22px; font-weight: 900; line-height: 1.2; }
+  .cell .info span { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--blue); }
+  .tag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; background: var(--sky-2); color: var(--blue); }
+  .hot .tag { background: var(--red); color: #fff; }
+
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; gap: 34px; font-size: 17px; color: var(--ink-2); }
+  .foot b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hdr">
+    <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+    <div class="row">
+      <div>
+        <img class="logo" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone">
+        <h1>Plan de publicación · <span>Semana del Feedback</span></h1>
+      </div>
+      <div class="facts"><span>7 piezas · 2 semanas</span><span>Máx. 3 por semana al equipo</span><span>9:00 a. m.</span></div>
+    </div>
+    <svg class="wave" viewBox="0 0 1920 70" preserveAspectRatio="none"><path d="M0 34 C 420 2, 860 4, 1220 28 S 1760 66, 1920 24 L1920 70 L0 70 Z" fill="#F2F5F9"/></svg>
+  </section>
+
+    <div class="grid">
+    <div></div><div class="dh">Lunes</div><div class="dh">Martes</div><div class="dh">Miércoles</div><div class="dh">Jueves</div><div class="dh">Viernes</div>
+    <div class="wk"><b>Semana previa</b><p>11 al 15 ene</p><small>Prepararse</small></div>
+    <div class="cell pub"><span class="d">11</span><img class="th" src="export/feedback/poster-semana-del-feedback.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Lanzamiento</span><p>Poster Semana del Feedback</p><span>Correo + WhatsApp</span></div></div>
+    <div class="cell empty"><span class="d">12</span></div>
+    <div class="cell pub"><span class="d">13</span><img class="th" src="export/feedback/poster-prepara-tu-feedback.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Poster</span><p>Prepara tu feedback</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell empty"><span class="d">14</span></div>
+    <div class="cell pub"><span class="d">15</span><img class="th v" src="export/feedback/video-portada.jpg" alt=""><div class="info" style="margin-top:0"><span class="tag">Video</span><p>Video Semana del Feedback</p><span>Correo + WhatsApp</span></div></div>
+    <div class="wk key"><b>Semana del Feedback</b><p>18 al 23 ene</p><small>Conversaciones</small></div>
+    <div class="cell pub hot"><span class="d">18</span><img class="th v" src="export/feedback/historia-empieza-semana-feedback.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Inicio</span><p>¡Empieza la Semana!</p><span>Correo + WhatsApp</span></div></div>
+    <div class="cell pub"><span class="d">19</span><img class="th" src="export/feedback/poster-como-dar-feedback.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Solo líderes</span><p>Cómo dar feedback</p><span>Grupo de líderes</span></div></div>
+    <div class="cell pub"><span class="d">20</span><img class="th" src="export/feedback/poster-como-recibir-feedback.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Poster</span><p>Cómo recibir feedback</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell empty"><span class="d">21</span></div>
+    <div class="cell pub hot"><span class="d">22</span><img class="th v" src="export/feedback/historia-ultimos-dias.png" alt=""><div class="info" style="margin-top:0"><span class="tag">Cierre</span><p>Últimos días</p><span>Correo + WhatsApp</span></div></div>
+  </div>
+
+  <div class="foot">
+    <p><b>Ritmo:</b> al equipo, lunes, miércoles y viernes.</p>
+    <p><b>Martes 19:</b> la guía para dar feedback va solo al grupo de líderes.</p>
+    <p><b>Sábado 23:</b> cierra la Semana del Feedback.</p>
+  </div>
+</div>
+</body>
+</html>

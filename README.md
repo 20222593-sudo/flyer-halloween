@@ -37,3 +37,12 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `export/alternativas-musica/` — el mismo video con las versiones 2, 3 y 4 de la música
 - `musica/musica-1.mp3` … `musica-4.mp3` — pistas instrumentales de 45 s compuestas con ElevenLabs
 - `piezas.html`, `video.html`, `plan-publicacion.html`, `campana.css` — archivos fuente editables
+- `export/flyer-hoy-inicia-evaluacion.png` / `.pdf` — flyer del lunes 4 de enero (inicio de la evaluación)
+
+### Semana del Feedback (18 al 23 de enero) · `campana-evaluacion/export/feedback/`
+
+- `plan-de-publicacion-feedback.png` / `.pdf` — calendario de publicación (11 al 23 de enero)
+- `poster-semana-del-feedback.png`, `poster-prepara-tu-feedback.png`, `poster-como-recibir-feedback.png`, `poster-como-dar-feedback.png` — posters (2160 × 2700 px)
+- `historia-empieza-semana-feedback.png`, `historia-ultimos-dias.png` — historias (2160 × 3840 px)
+- `video-semana-del-feedback.mp4` — video vertical de 45 s con música (versión 4) y `video-portada.jpg`
+- Fuentes: `flyer-inicio.html`, `feedback-piezas.html`, `video-feedback.html`, `plan-feedback.html`

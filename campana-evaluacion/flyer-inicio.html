@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Hoy inicia la Evaluación</title>
+<link rel="stylesheet" href="campana.css">
+<style>
+  /* 1080 × 1350 · lunes 4 de enero: anuncio del inicio con lo básico para completar la evaluación */
+  body { width: 1080px; height: 1350px; overflow: hidden; }
+  .page { position: relative; width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  .hero { position: relative; height: 640px; padding: 58px 72px 0; color: #fff; overflow: hidden;
+    background: linear-gradient(180deg, #0D1427 0%, #0B2244 55%, #0A3A72 100%); }
+  .hero .mark { width: 700px; right: -170px; top: -40px; }
+  .hero .wave { bottom: -1px; height: 110px; }
+  .hero .bar img { height: 40px; display: block; }
+  .txt { position: relative; margin-top: 42px; }
+  .badge { display: inline-block; padding: 10px 22px; border-radius: 999px; background: var(--red); font-size: 20px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .txt .h1 { margin-top: 20px; font-size: 76px; }
+  .txt .lead { margin-top: 22px; font-size: 27px; }
+
+  /* Semana */
+  .week { position: absolute; left: 64px; right: 64px; top: 505px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .day { background: #fff; border-radius: 20px; padding: 18px 0 20px; text-align: center; box-shadow: 0 16px 32px -22px rgba(13,20,39,.45); }
+  .day small { display: block; font-size: 17px; font-weight: 900; letter-spacing: .16em; color: var(--mute); }
+  .day b { display: block; margin-top: 4px; font-size: 60px; font-weight: 900; line-height: 1; color: var(--ink); }
+  .day span { display: block; margin-top: 8px; font-size: 16px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); min-height: 20px; }
+  .day.today { background: var(--red); color: #fff; }
+  .day.today small, .day.today b, .day.today span { color: #fff; }
+  .day.last { border: 3px solid var(--blue); }
+
+  /* Pasos y lo básico */
+  .cols { position: absolute; left: 72px; right: 72px; top: 730px; display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; }
+  .cols h2 { font-size: 30px; font-weight: 900; margin-bottom: 18px; }
+  .cols h2 span { color: var(--blue); }
+  .step { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .step .num { width: 46px; height: 46px; font-size: 20px; }
+  .step p { font-size: 21px; line-height: 1.4; color: var(--ink-2); padding-top: 8px; }
+  .step p b { color: var(--ink); font-weight: 900; }
+  .basics { background: #fff; border-radius: 22px; padding: 26px 28px; box-shadow: 0 16px 32px -24px rgba(13,20,39,.4); }
+  .basics p { position: relative; padding-left: 22px; font-size: 20px; line-height: 1.4; color: var(--ink-2); margin-bottom: 14px; }
+  .basics p:last-child { margin-bottom: 0; }
+  .basics p::before { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .basics p b { color: var(--ink); font-weight: 900; }
+
+  .close { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .close img { height: 54px; }
+  .close p { font-size: 30px; font-weight: 900; }
+  .close p span { color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero dark">
+    <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+    <div class="bar"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
+    <div class="txt">
+      <span class="badge">Lunes 4 de enero</span>
+      <h1 class="h1">¡Hoy inicia nuestra<br><span class="sky">Evaluación de Desempeño!</span></h1>
+      <p class="lead">Ingresa a <b>BUK</b> y complétala. <b>Tienes hasta el viernes 8 de enero.</b></p>
+    </div>
+    <svg class="wave" viewBox="0 0 1080 110" preserveAspectRatio="none"><path d="M0 52 C 230 4, 470 6, 680 44 S 980 104, 1080 40 L1080 110 L0 110 Z" fill="#F2F5F9"/></svg>
+  </section>
+
+  <div class="week">
+    <div class="day today"><small>LUN</small><b>4</b><span>Hoy</span></div>
+    <div class="day"><small>MAR</small><b>5</b><span></span></div>
+    <div class="day"><small>MIÉ</small><b>6</b><span></span></div>
+    <div class="day"><small>JUE</small><b>7</b><span></span></div>
+    <div class="day last"><small>VIE</small><b>8</b><span>Cierre</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>Cómo completarla <span>en BUK</span></h2>
+      <div class="step"><span class="num">1</span><p><b>Ingresa a BUK</b> y abre tu evaluación pendiente.</p></div>
+      <div class="step"><span class="num">2</span><p><b>Completa tu autoevaluación.</b></p></div>
+      <div class="step"><span class="num">3</span><p><b>Evalúa a quien te toque:</b> a tu equipo, si lideras, y a tu jefe, si tiene 3 personas o más a cargo.</p></div>
+      <div class="step"><span class="num">4</span><p><b>Revisa y envía</b> antes del viernes 8.</p></div>
+    </div>
+    <div>
+      <h2>Lo <span>básico</span></h2>
+      <div class="basics">
+        <p>Participan quienes tienen <b>3 meses o más</b> en la empresa.</p>
+        <p>Se evalúan <b>comportamientos (50%) y KPIs (50%).</b></p>
+        <p>Escala del <b>1 al 5:</b> el 3 es lo esperado para tu rol.</p>
+        <p>Respalda tus calificaciones con <b>ejemplos concretos.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="close">
+    <img src="../assets/simbolo-cornerstone.png" alt="">
+    <p>Tu evaluación nos ayuda a <span>crecer juntos</span></p>
+  </footer>
+</div>
+</body>
+</html>
