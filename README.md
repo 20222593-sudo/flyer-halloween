@@ -21,3 +21,9 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `flyer-evaluacion-desempeno.png` — flyer para correo, WhatsApp y redes internas (2160 × 2700 px, formato 4:5)
 - `flyer-evaluacion-desempeno.pdf` — versión en PDF
 - `flyer-evaluacion.html` — archivo fuente editable
+
+## Flyer · Video paso a paso en BUK
+
+- `flyer-video-buk.png` — flyer que anuncia el video tutorial (2160 × 2700 px, formato 4:5)
+- `flyer-video-buk.pdf` — versión en PDF
+- `flyer-video-buk.html` — archivo fuente editable
