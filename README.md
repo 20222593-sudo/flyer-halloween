@@ -15,3 +15,9 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `cronograma-evaluacion-desempeno.png` — póster para pantallas y correo (2480 × 3508 px)
 - `cronograma-evaluacion-desempeno.pdf` — versión para impresión (A4)
 - `cronograma-evaluacion.html` — archivo fuente editable
+
+## Flyer · Lanzamiento de la Evaluación de Desempeño
+
+- `flyer-evaluacion-desempeno.png` — flyer para correo, WhatsApp y redes internas (2160 × 2700 px, formato 4:5)
+- `flyer-evaluacion-desempeno.pdf` — versión en PDF
+- `flyer-evaluacion.html` — archivo fuente editable
