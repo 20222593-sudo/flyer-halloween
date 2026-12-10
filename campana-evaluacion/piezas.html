@@ -95,32 +95,31 @@
   .story .cta p b { color: var(--ink); font-weight: 900; }
   .story .sign { left: 80px; bottom: 64px; color: var(--sky); }
   .badge { display: inline-block; padding: 12px 26px; border-radius: 999px; background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Pie de los posters */
+  .pfoot { position: absolute; left: 72px; right: 72px; bottom: 52px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
+  .pfoot img { height: 44px; }
+  .pfoot p { font-size: 22px; font-weight: 900; color: var(--ink); }
+  .pfoot span { margin-left: auto; padding: 10px 20px; border-radius: 999px; background: var(--red); color: #fff; font-size: 19px; font-weight: 900; letter-spacing: .06em; }
+
+  /* Cabecera de plantilla en los posters */
+  .banded .band { position: absolute; left: 0; right: 0; top: 0; height: 440px; overflow: hidden; background: linear-gradient(180deg, #0D1427 0%, #0B2244 60%, #0A3A72 100%); }
+  .banded .band .mark { width: 560px; right: -140px; top: -60px; }
+  .banded .band .wave { bottom: -1px; height: 96px; }
+  .banded .txt { top: 150px !important; }
+  .banded .txt .eyebrow { color: var(--sky); }
+  .banded .txt .h2 { color: #fff; }
+  .banded .txt .blue { color: var(--sky); }
 </style>
 </head>
 <body>
 
-<!-- ============ CARRUSEL ============ -->
+<!-- ============ POSTERS ============ -->
 
-<section class="piece post dark" id="c1">
-  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"><span class="count">1 / 6</span></div>
-  <div class="txt">
-    <p class="eyebrow">Se viene nuestra</p>
-    <h1 class="h1">Primera Evaluación<br><span class="sky">de Desempeño</span></h1>
-    <p class="lead">Reconocemos <b>cómo vivimos nuestros valores y los resultados que alcanzamos.</b></p>
-  </div>
-  <div class="cal">
-    <div class="rings"><i></i><i></i></div>
-    <div class="head">ENERO 2027</div>
-    <div class="days">4<span>–</span>8</div>
-    <div class="wk">Lunes a viernes</div>
-    <div class="what">Evaluación en BUK</div>
-  </div>
-  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
-</section>
 
-<section class="piece post" id="c2">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">2 / 6</span></div>
+<section class="piece post banded" id="c2">
+  <div class="band"><img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt=""><svg class="wave" viewBox="0 0 1080 100" preserveAspectRatio="none"><path d="M0 48 C 230 4, 470 6, 680 40 S 980 96, 1080 36 L1080 100 L0 100 Z" fill="#F2F5F9"/></svg></div>
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
   <div class="txt">
     <p class="eyebrow">¿Qué evaluamos?</p>
     <h2 class="h2">Cómo vivimos nuestros valores <span class="blue">y los resultados que alcanzamos</span></h2>
@@ -130,11 +129,12 @@
     <div class="card alt"><div class="pct">50<small>%</small></div><h3>KPIs</h3><p>Lo que logramos: <b>los resultados de tu rol.</b></p></div>
   </div>
   <p class="foot"><b>Es un piloto sin consecuencias.</b> Nos ayuda a reconocer logros, identificar oportunidades de mejora y seguir creciendo juntos.</p>
-  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+  <div class="pfoot"><img src="../assets/simbolo-cornerstone.png" alt=""><p>Primera Evaluación de Desempeño</p><span>4 al 8 de enero · en BUK</span></div>
 </section>
 
-<section class="piece post" id="c3">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">3 / 6</span></div>
+<section class="piece post banded" id="c3">
+  <div class="band"><img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt=""><svg class="wave" viewBox="0 0 1080 100" preserveAspectRatio="none"><path d="M0 48 C 230 4, 470 6, 680 40 S 980 96, 1080 36 L1080 100 L0 100 Z" fill="#F2F5F9"/></svg></div>
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
   <div class="txt">
     <p class="eyebrow">Nuestros valores</p>
     <h2 class="h2">6 competencias, <span class="blue">30 comportamientos</span></h2>
@@ -147,11 +147,12 @@
     <div class="row"><span class="num">5</span><p>Trabajo en Equipo y Colaboración</p></div>
     <div class="row"><span class="num">6</span><p>Iniciativa, Proactividad y Comunicación</p></div>
   </div>
-  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+  <div class="pfoot"><img src="../assets/simbolo-cornerstone.png" alt=""><p>Primera Evaluación de Desempeño</p><span>4 al 8 de enero · en BUK</span></div>
 </section>
 
-<section class="piece post" id="c4">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">4 / 6</span></div>
+<section class="piece post banded" id="c4">
+  <div class="band"><img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt=""><svg class="wave" viewBox="0 0 1080 100" preserveAspectRatio="none"><path d="M0 48 C 230 4, 470 6, 680 40 S 980 96, 1080 36 L1080 100 L0 100 Z" fill="#F2F5F9"/></svg></div>
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
   <div class="txt">
     <p class="eyebrow">¿Cómo se califica?</p>
     <h2 class="h2">Una escala <span class="blue">del 1 al 5</span></h2>
@@ -164,11 +165,12 @@
     <div class="lv"><b>5</b><p>Excepcional / Modelo</p><span>Siempre</span></div>
   </div>
   <p class="note"><b>El 3 es lo esperado para tu rol.</b> Un 4 o un 5 se reserva para lo que va claramente más allá.</p>
-  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+  <div class="pfoot"><img src="../assets/simbolo-cornerstone.png" alt=""><p>Primera Evaluación de Desempeño</p><span>4 al 8 de enero · en BUK</span></div>
 </section>
 
-<section class="piece post" id="c5">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">5 / 6</span></div>
+<section class="piece post banded" id="c5">
+  <div class="band"><img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt=""><svg class="wave" viewBox="0 0 1080 100" preserveAspectRatio="none"><path d="M0 48 C 230 4, 470 6, 680 40 S 980 96, 1080 36 L1080 100 L0 100 Z" fill="#F2F5F9"/></svg></div>
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
   <div class="txt">
     <p class="eyebrow">Ten en cuenta</p>
     <h2 class="h2">¿Quién <span class="blue">participa?</span></h2>
@@ -179,24 +181,9 @@
     <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="17" r="6"/><path d="M5 38c1-6.5 5.5-10 12-10s11 3.5 12 10"/><path d="M29 28.5c1.3-.3 2.6-.5 4-.5 6.5 0 11 3.5 12 10"/></svg></span><p>Si tu jefe tiene <b>3 personas o más a cargo</b>, también lo evaluarás como líder.</p></div>
     <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25l7 7 14-16"/><rect x="7" y="7" width="34" height="34" rx="8"/></svg></span><p>Si lideras un equipo, <b>evalúa a cada persona</b> por separado.</p></div>
   </div>
-  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+  <div class="pfoot"><img src="../assets/simbolo-cornerstone.png" alt=""><p>Primera Evaluación de Desempeño</p><span>4 al 8 de enero · en BUK</span></div>
 </section>
 
-<section class="piece post dark" id="c6">
-  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"><span class="count">6 / 6</span></div>
-  <div class="txt">
-    <p class="eyebrow">Del 4 al 8 de enero</p>
-    <h1 class="h1">Tu turno <span class="sky">en BUK</span></h1>
-    <p class="lead" style="margin-top:24px">Tres pasos para completar tu evaluación.</p>
-  </div>
-  <div class="steps">
-    <div class="st"><span class="num">1</span><p><b>Bloquea la fecha</b> del 4 al 8 de enero.</p></div>
-    <div class="st"><span class="num">2</span><p><b>Entra a BUK</b> y completa tu autoevaluación.</p></div>
-    <div class="st"><span class="num">3</span><p><b>Revisa y envía</b> antes del viernes 8.</p></div>
-  </div>
-  <div class="close"><img src="../assets/simbolo-cornerstone-blanco.png" alt=""><p>Tu evaluación nos ayuda a <span class="sky">crecer juntos</span></p></div>
-</section>
 
 <!-- ============ HISTORIAS ============ -->
 

@@ -30,7 +30,8 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 
 ## Kit de campaña · Evaluación de Desempeño (`campana-evaluacion/`)
 
-- `export/carrusel-01.png` … `carrusel-06.png` — carrusel de 6 láminas (2160 × 2700 px, 4:5) y `carrusel-evaluacion-desempeno.pdf` para LinkedIn
+- `export/plan-de-publicacion.png` / `.pdf` — calendario de publicación (14 dic al 8 ene)
+- `export/poster-que-evaluamos.png`, `poster-nuestros-valores.png`, `poster-quien-participa.png`, `poster-escala.png` — posters independientes (2160 × 2700 px, 4:5)
 - `export/historia-1-falta-una-semana.png`, `historia-2-hoy-empieza.png`, `historia-3-ultimo-dia.png` — historias de cuenta regresiva (2160 × 3840 px, 9:16)
 - `export/video-evaluacion-desempeno.mp4` — video vertical de 45 s (1080 × 1920, sin audio) y `video-portada.jpg`
-- `piezas.html`, `video.html`, `campana.css` — archivos fuente editables
+- `piezas.html`, `video.html`, `plan-publicacion.html`, `campana.css` — archivos fuente editables

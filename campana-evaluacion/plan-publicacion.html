@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de publicación · Campaña Evaluación de Desempeño</title>
+<link rel="stylesheet" href="campana.css">
+<style>
+  /* 1920 × 1080: calendario de cuatro semanas, una fila por semana y una columna por día hábil */
+  body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  .page { position: relative; width: 1920px; height: 1080px; background: var(--bg); }
+  .hdr { position: relative; height: 250px; padding: 48px 80px 0; color: #fff; overflow: hidden; background: linear-gradient(180deg, #0D1427 0%, #0B2244 60%, #0A3A72 100%); }
+  .hdr .mark { width: 620px; right: -120px; top: -120px; }
+  .hdr .wave { bottom: -1px; height: 70px; }
+  .hdr .row { position: relative; display: flex; align-items: flex-start; justify-content: space-between; }
+  .hdr img.logo { height: 36px; }
+  .hdr h1 { margin-top: 22px; font-size: 46px; white-space: nowrap; font-weight: 900; line-height: 1.05; }
+  .hdr h1 span { color: var(--sky); }
+  .facts { display: flex; gap: 14px; margin-top: 4px; }
+  .facts span { white-space: nowrap; padding: 10px 20px; border-radius: 999px; border: 2px solid rgba(149,201,225,.55); font-size: 19px; font-weight: 900; }
+
+  .grid { position: absolute; left: 80px; right: 80px; top: 238px; bottom: 64px; display: grid; grid-template-columns: 170px repeat(5, 1fr); grid-template-rows: 44px repeat(4, 1fr); gap: 10px; }
+  .dh { align-self: end; font-size: 17px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding-left: 6px; }
+  .wk { display: flex; flex-direction: column; justify-content: center; padding-right: 8px; }
+  .wk b { font-size: 15px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .wk p { margin-top: 4px; font-size: 21px; font-weight: 900; line-height: 1.2; }
+  .wk small { margin-top: 6px; font-size: 16px; color: var(--mute); line-height: 1.3; }
+  .wk.key b { color: var(--red); }
+
+  .cell { position: relative; border-radius: 16px; background: #fff; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+  .cell .d { position: absolute; left: 14px; top: 10px; font-size: 17px; font-weight: 900; color: var(--mute); }
+  .cell.empty { background: rgba(255,255,255,.45); }
+  .cell.pause { background: repeating-linear-gradient(135deg, #E6ECF3 0 10px, #EEF2F7 10px 20px); align-items: center; justify-content: center; }
+  .cell.pause p { font-size: 18px; font-weight: 900; color: var(--mute); text-align: center; }
+  .cell.pub { box-shadow: 0 10px 22px -18px rgba(13,20,39,.5); border: 2px solid transparent; }
+  .cell.pub.hot { border-color: var(--red); }
+  .cell img.th { flex: none; width: 88px; height: 110px; object-fit: cover; border-radius: 8px; margin-top: 14px; }
+  .cell img.th.v { width: 62px; height: 110px; }
+  .cell .info { margin-top: 14px; min-width: 0; }
+  .cell .info p { font-size: 19px; font-weight: 900; line-height: 1.2; }
+  .cell .info span { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--blue); }
+  .tag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; background: var(--sky-2); color: var(--blue); }
+  .hot .tag { background: var(--red); color: #fff; }
+
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; gap: 34px; font-size: 17px; color: var(--ink-2); }
+  .foot b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hdr">
+    <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+    <div class="row">
+      <div>
+        <img class="logo" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone">
+        <h1>Plan de publicación · <span>Primera Evaluación de Desempeño</span></h1>
+      </div>
+      <div class="facts"><span>10 piezas · 4 semanas</span><span>Máx. 3 por semana</span><span>9:00 a. m.</span></div>
+    </div>
+    <svg class="wave" viewBox="0 0 1920 70" preserveAspectRatio="none"><path d="M0 34 C 420 2, 860 4, 1220 28 S 1760 66, 1920 24 L1920 70 L0 70 Z" fill="#F2F5F9"/></svg>
+  </section>
+
+  <div class="grid">
+    <div></div><div class="dh">Lunes</div><div class="dh">Martes</div><div class="dh">Miércoles</div><div class="dh">Jueves</div><div class="dh">Viernes</div>
+
+    <!-- Semana 1 -->
+    <div class="wk"><b>Semana 1</b><p>14 al 18 dic</p><small>Lanzamiento</small></div>
+    <div class="cell pub"><span class="d">14</span><img class="th" src="../flyer-evaluacion-desempeno.png" alt=""><div class="info"><span class="tag">Lanzamiento</span><p>Flyer Primera Evaluación</p><span>Correo + WhatsApp</span></div></div>
+    <div class="cell empty"><span class="d">15</span></div>
+    <div class="cell pub"><span class="d">16</span><img class="th" src="export/poster-que-evaluamos.png" alt=""><div class="info"><span class="tag">Poster</span><p>¿Qué evaluamos?</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell empty"><span class="d">17</span></div>
+    <div class="cell pub"><span class="d">18</span><img class="th v" src="export/video-portada.jpg" alt=""><div class="info"><span class="tag">Video</span><p>Video publicitario 45 s</p><span>Correo + WhatsApp</span></div></div>
+
+    <!-- Semana 2 -->
+    <div class="wk"><b>Semana 2</b><p>21 al 25 dic</p><small>Conocer el proceso</small></div>
+    <div class="cell pub"><span class="d">21</span><img class="th" src="export/poster-nuestros-valores.png" alt=""><div class="info"><span class="tag">Poster</span><p>Nuestros valores</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell empty"><span class="d">22</span></div>
+    <div class="cell pub"><span class="d">23</span><img class="th" src="export/poster-quien-participa.png" alt=""><div class="info"><span class="tag">Poster</span><p>¿Quién participa?</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell pause"><span class="d">24</span><p>Pausa<br>Navidad</p></div>
+    <div class="cell pause"><span class="d">25</span><p>Pausa<br>Navidad</p></div>
+
+    <!-- Semana 3 -->
+    <div class="wk"><b>Semana 3</b><p>28 dic al 1 ene</p><small>Prepararse</small></div>
+    <div class="cell pub"><span class="d">28</span><img class="th v" src="export/historia-1-falta-una-semana.png" alt=""><div class="info"><span class="tag">Historia</span><p>Falta 1 semana</p><span>WhatsApp (estado)</span></div></div>
+    <div class="cell empty"><span class="d">29</span></div>
+    <div class="cell pub"><span class="d">30</span><img class="th" src="../flyer-video-buk.png" alt=""><div class="info"><span class="tag">Tutorial</span><p>Video paso a paso en BUK</p><span>Correo + WhatsApp</span></div></div>
+    <div class="cell pause"><span class="d">31</span><p>Pausa<br>Año Nuevo</p></div>
+    <div class="cell pause"><span class="d">1</span><p>Pausa<br>Año Nuevo</p></div>
+
+    <!-- Semana 4 -->
+    <div class="wk key"><b>Semana 4</b><p>4 al 8 ene</p><small>Evaluación en BUK</small></div>
+    <div class="cell pub hot"><span class="d">4</span><img class="th v" src="export/historia-2-hoy-empieza.png" alt=""><div class="info"><span class="tag">Inicio</span><p>¡Hoy empieza!</p><span>Correo + WhatsApp</span></div></div>
+    <div class="cell empty"><span class="d">5</span></div>
+    <div class="cell pub"><span class="d">6</span><img class="th" src="export/poster-escala.png" alt=""><div class="info"><span class="tag">Poster</span><p>La escala del 1 al 5</p><span>WhatsApp / Teams</span></div></div>
+    <div class="cell empty"><span class="d">7</span></div>
+    <div class="cell pub hot"><span class="d">8</span><img class="th v" src="export/historia-3-ultimo-dia.png" alt=""><div class="info"><span class="tag">Cierre</span><p>Último día</p><span>Correo + WhatsApp</span></div></div>
+  </div>
+
+  <div class="foot">
+    <p><b>Ritmo:</b> lunes, miércoles y viernes, nunca dos días seguidos.</p>
+    <p><b>Pausas:</b> 24 y 25 de diciembre, 31 de diciembre y 1 de enero.</p>
+    <p><b>En rojo:</b> los días de la evaluación en BUK.</p>
+  </div>
+</div>
+</body>
+</html>
