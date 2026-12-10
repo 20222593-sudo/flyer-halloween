@@ -33,5 +33,7 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `export/plan-de-publicacion.png` / `.pdf` — calendario de publicación (14 dic al 8 ene)
 - `export/poster-que-evaluamos.png`, `poster-nuestros-valores.png`, `poster-quien-participa.png`, `poster-escala.png` — posters independientes (2160 × 2700 px, 4:5)
 - `export/historia-1-falta-una-semana.png`, `historia-2-hoy-empieza.png`, `historia-3-ultimo-dia.png` — historias de cuenta regresiva (2160 × 3840 px, 9:16)
-- `export/video-evaluacion-desempeno.mp4` — video vertical de 45 s (1080 × 1920, sin audio) y `video-portada.jpg`
+- `export/video-evaluacion-desempeno.mp4` — video vertical de 45 s (1080 × 1920) con música original (versión 1) y `video-portada.jpg`
+- `export/alternativas-musica/` — el mismo video con las versiones 2, 3 y 4 de la música
+- `musica/musica-1.mp3` … `musica-4.mp3` — pistas instrumentales de 45 s compuestas con ElevenLabs
 - `piezas.html`, `video.html`, `plan-publicacion.html`, `campana.css` — archivos fuente editables

@@ -62,7 +62,7 @@
   .vcal .clip { border-radius: 24px; overflow: hidden; }
 
   /* Escena 7: cierre */
-  .endsym { width: 220px; align-self: center; }
+  .endlogo { width: 560px; align-self: center; }
   .center { text-align: center; }
   .pill { align-self: center; margin-top: 46px; padding: 18px 36px; border-radius: 999px; border: 2px solid var(--sky); font-size: 30px; font-weight: 900; letter-spacing: .14em; }
 </style>
@@ -70,7 +70,7 @@
 <body>
 <div class="stage">
   <img id="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-  <img class="logo" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone">
+  <img class="logo" id="tl" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone">
 
   <!-- 1 · Apertura -->
   <div class="scene">
@@ -139,8 +139,8 @@
 
   <!-- 7 · Cierre -->
   <div class="scene">
-    <img class="endsym a" data-in="39.7" data-out="46" data-fx="pop" src="../assets/simbolo-cornerstone.png" alt="" style="background:#fff;border-radius:40px;padding:34px">
-    <p class="t3 a center" data-in="40.3" data-out="46" data-fx="up" style="margin-top:60px">Tu evaluación nos ayuda<br>a <span class="sky">crecer juntos</span></p>
+    <img class="endlogo a" data-in="39.7" data-out="46" data-fx="pop" src="../assets/logo-cornerstone-vertical-blanco.png" alt="Cornerstone">
+    <p class="t3 a center" data-in="40.3" data-out="46" data-fx="up" style="margin-top:90px">Tu evaluación nos ayuda<br>a <span class="sky">crecer juntos</span></p>
     <p class="pill a" data-in="41.2" data-out="46" data-fx="up">4 AL 8 DE ENERO · EN BUK</p>
   </div>
 
@@ -167,6 +167,7 @@ window.setTime = function (t) {
   }
   for (const g of grows) g.style.width = ease((t - +g.dataset.in) / 1.2) * +g.dataset.w + '%';
   document.getElementById('wm').style.transform = `rotate(${t * 0.6}deg) scale(${1 + t * 0.004})`;
+  document.getElementById('tl').style.opacity = 1 - Math.min(Math.max((t - 39.2) / 0.5, 0), 1);
   document.getElementById('pg').style.width = Math.min(t / DUR, 1) * 100 + '%';
 };
 window.setTime(0);
