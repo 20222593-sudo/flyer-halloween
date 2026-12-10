@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video Navidad en Familia</title>
+<style>
+  /* 1920 × 1080 · capa de gráficos transparente sobre las tomas de video.
+     Tiempos sincronizados con la locución (desfase de 1,5 s y pausas añadidas). */
+  @font-face { font-family: 'Lato'; src: url('../assets/fonts/lato-400.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Lato'; src: url('../assets/fonts/lato-700.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Lato'; src: url('../assets/fonts/lato-900.ttf'); font-weight: 900; }
+  @font-face { font-family: 'Cormorant'; src: url('../assets/fonts/cormorant-italic-600.woff2'); font-style: italic; font-weight: 500 700; }
+  @font-face { font-family: 'Cormorant'; src: url('../assets/fonts/cormorant-normal-600.woff2'); font-style: normal; font-weight: 600; }
+  :root { --navy: #0D1427; --gold: #CFAE6B; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: 'Lato', sans-serif; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: #fff; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(0deg, rgba(10,14,28,.86), rgba(10,14,28,0)); }
+  .shade-l { position: absolute; left: 0; top: 0; bottom: 0; width: 66%; background: linear-gradient(90deg, rgba(10,14,28,.88), rgba(10,14,28,.5) 55%, rgba(10,14,28,0)); }
+  .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(5,8,16,.5) 100%); }
+  .bug { position: absolute; left: 96px; top: 72px; height: 40px; opacity: .92; }
+  .a { position: absolute; opacity: 0; will-change: transform, opacity; }
+
+  .ey { font-size: 24px; font-weight: 700; letter-spacing: .46em; text-transform: uppercase; }
+  .serif { font-family: 'Cormorant', serif; font-style: italic; font-weight: 600; letter-spacing: -.005em; }
+  .t1 { font-size: 150px; line-height: .95; }
+  .t2 { font-size: 104px; line-height: 1; }
+  .t3 { font-size: 76px; line-height: 1.05; }
+  .md { font-size: 54px; font-weight: 900; line-height: 1.12; }
+  .center { text-align: center; }
+  .orn { display: flex; align-items: center; gap: 18px; }
+  .orn i { display: block; width: 90px; height: 2px; background: var(--gold); }
+  .orn svg { width: 30px; height: 30px; color: var(--gold); }
+  .orn.c { justify-content: center; }
+
+  /* Bloque de fecha */
+  .big { font-size: 300px; font-weight: 900; line-height: .86; letter-spacing: -.045em; }
+  .det { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 700; }
+  .det svg { width: 40px; height: 40px; color: var(--gold); flex: none; }
+
+  .endlogo { width: 560px; }
+  .fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .spk { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,190,.95) 0%, rgba(255,214,140,.35) 45%, rgba(255,214,140,0) 70%); pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0c1.2 10.6 6.4 17.4 20 20-13.6 2.6-18.8 9.4-20 20C18.8 29.4 13.6 22.6 0 20 13.6 17.4 18.8 10.6 20 0z"/></symbol>
+  </defs></svg>
+
+  <!-- 1 · Este año (tomas 1 y 2) -->
+  <div class="scene" data-s="0" data-e="8.6" data-fi="0.8">
+    <div class="shade-l"></div><div class="vign"></div>
+    <img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <div class="a orn" data-in="1.2" data-out="4.4" data-fx="up" style="left:96px;top:420px"><i></i><svg><use href="#star"/></svg></div>
+    <p class="a ey" data-in="1.5" data-out="4.4" data-fx="up" style="left:96px;top:480px">Este año</p>
+    <p class="a serif t2" data-in="2.6" data-out="4.4" data-fx="up" style="left:92px;top:540px">Cada proyecto.</p>
+    <p class="a serif t2" data-in="3.8" data-out="4.4" data-fx="up" style="left:92px;top:650px">Cada logro.</p>
+    <p class="a serif t2" data-in="5.0" data-out="8.3" data-fx="up" style="left:92px;top:500px">Las personas</p>
+    <p class="a serif t2" data-in="6.6" data-out="8.3" data-fx="up" style="left:92px;top:610px">que lo hicieron posible</p>
+  </div>
+
+  <!-- 2 · Una familia (toma 3) -->
+  <div class="scene" data-s="8.6" data-e="14.5">
+    <div class="shade-b"></div><div class="vign"></div>
+    <img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="9.1" data-out="14.2" data-fx="up" style="left:96px;bottom:300px">Y detrás de cada uno</p>
+    <p class="a serif t1" data-in="11.0" data-out="14.2" data-fx="up" style="left:90px;bottom:140px">una familia</p>
+  </div>
+
+  <!-- 3 · Celebrar juntos (toma 4) -->
+  <div class="scene" data-s="14.5" data-e="19.1">
+    <div class="shade-b" style="height:70%"></div><div class="vign"></div>
+    <div class="a orn c" data-in="15.2" data-out="18.8" data-fx="up" style="left:0;right:0;bottom:340px"><i></i><svg><use href="#star"/></svg><i></i></div>
+    <p class="a ey center" data-in="15.4" data-out="18.8" data-fx="up" style="left:0;right:0;bottom:280px">Esta Navidad</p>
+    <p class="a serif t1 center" data-in="16.6" data-out="18.8" data-fx="up" style="left:0;right:0;bottom:120px">celebremos juntos</p>
+  </div>
+
+  <!-- 4 · Invitación (toma 7, regalos) -->
+  <div class="scene" data-s="19.1" data-e="22.3">
+    <div class="vign"></div><div style="position:absolute;inset:0;background:rgba(10,14,28,.5)"></div>
+    <p class="a ey center" data-in="19.5" data-out="22.0" data-fx="up" style="left:0;right:0;top:330px">Te invitamos a</p>
+    <p class="a serif t1 center" data-in="20.2" data-out="22.0" data-fx="pop" style="left:0;right:0;top:400px;font-size:180px">Navidad en Familia</p>
+    <div class="a orn c" data-in="20.8" data-out="22.0" data-fx="up" style="left:0;right:0;top:640px"><i></i><svg><use href="#star"/></svg><i></i></div>
+  </div>
+
+  <!-- 5 · Fecha (toma 5, brunch familiar) -->
+  <div class="scene" data-s="22.3" data-e="29.0">
+    <div class="shade-l" style="width:72%"></div><div class="vign"></div>
+    <img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="22.7" data-out="28.7" data-fx="up" style="left:110px;top:230px">Viernes</p>
+    <p class="a big" data-in="23.1" data-out="28.7" data-fx="up" style="left:96px;top:290px">18</p>
+    <p class="a serif t2" data-in="23.6" data-out="28.7" data-fx="up" style="left:104px;top:560px">de diciembre</p>
+    <div class="a orn" data-in="24.0" data-out="28.7" data-fx="grow" style="left:110px;top:700px"><i style="width:160px"></i></div>
+    <div class="a det" data-in="24.8" data-out="28.7" data-fx="left" style="left:110px;top:745px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 a.m. a 12:00 p.m.</div>
+    <div class="a det" data-in="27.3" data-out="28.7" data-fx="left" style="left:110px;top:815px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>En nuestra oficina</div>
+  </div>
+
+  <!-- 6 · Compartir (toma 6) -->
+  <div class="scene" data-s="29.0" data-e="35.3">
+    <div class="shade-l"></div><div class="vign"></div>
+    <img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="29.5" data-out="35.0" data-fx="up" style="left:96px;top:330px">Una mañana para</p>
+    <p class="a serif t2" data-in="30.3" data-out="35.0" data-fx="left" style="left:92px;top:400px">compartir,</p>
+    <p class="a serif t2" data-in="31.3" data-out="35.0" data-fx="left" style="left:92px;top:510px">disfrutar</p>
+    <p class="a serif t2" data-in="32.2" data-out="35.0" data-fx="left" style="left:92px;top:620px">y celebrar</p>
+  </div>
+
+  <!-- 7 · Trae a tu familia (toma 8) -->
+  <div class="scene" data-s="35.3" data-e="39.7">
+    <div class="shade-b" style="height:70%"></div><div class="vign"></div>
+    <p class="a serif t1 center" data-in="35.8" data-out="39.4" data-fx="up" style="left:0;right:0;bottom:260px">Trae a tu familia</p>
+    <p class="a ey center" data-in="37.0" data-out="39.4" data-fx="up" style="left:0;right:0;bottom:180px">Te estamos esperando</p>
+  </div>
+
+  <!-- 8 · Cierre con la frase -->
+  <div class="scene" data-s="39.7" data-e="54" data-fo="0">
+    <div style="position:absolute;inset:0;background:rgba(10,14,28,.72)"></div><div class="vign"></div>
+    <div class="a orn c" data-in="40.2" data-out="46.6" data-fx="up" style="left:0;right:0;top:330px"><i></i><svg><use href="#star"/></svg><i></i></div>
+    <p class="a serif t2 center" data-in="40.6" data-out="46.6" data-fx="up" style="left:0;right:0;top:400px" id="ph1">En Navidad, como en Cornerstone,</p>
+    <p class="a serif t2 center" data-in="42.3" data-out="46.6" data-fx="up" style="left:0;right:0;top:520px" id="ph2">lo más valioso lo construimos juntos</p>
+    <img class="a endlogo" data-in="47.0" data-out="60" data-fx="pop" src="../assets/logo-cornerstone-vertical-blanco.png" alt="Cornerstone" style="left:680px;top:200px">
+    <p class="a serif center" data-in="47.8" data-out="60" data-fx="up" style="left:0;right:0;top:560px;font-size:110px;line-height:1">¡Feliz Navidad!</p>
+    <div class="a orn c" data-in="48.2" data-out="60" data-fx="up" style="left:0;right:0;top:700px"><i></i><svg><use href="#star"/></svg><i></i></div>
+    <p class="a center" data-in="48.6" data-out="60" data-fx="up" style="left:0;right:0;top:760px;font-size:32px;font-weight:700;letter-spacing:.06em">Navidad en Familia · Viernes 18 de diciembre · 10:00 a.m. a 12:00 p.m. · En nuestra oficina</p>
+  </div>
+
+  <div id="spk"></div>
+  <div class="fade" id="fade"></div>
+</div>
+<script>
+const END = 54;
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const scenes = [...document.querySelectorAll('.scene')];
+// Destellos dorados que caen lento (deterministas)
+const spk = document.getElementById('spk'), dots = [];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 46; i++) {
+  const d = document.createElement('div'); d.className = 'spk';
+  const s = 6 + rnd() * 22; d.style.width = d.style.height = s + 'px';
+  spk.appendChild(d);
+  dots.push({ d, x: rnd() * 1920, y: rnd() * 1300 - 110, v: 14 + rnd() * 30, sw: 20 + rnd() * 40, ph: rnd() * 6.28, f: .3 + rnd() * .6, o: .25 + rnd() * .55 });
+}
+window.setTime = function (t) {
+  for (const s of scenes) {
+    const a = +s.dataset.s, b = +s.dataset.e;
+    const fi = s.dataset.fi ? +s.dataset.fi : 0.5, fo = s.dataset.fo !== undefined ? +s.dataset.fo : 0.5;
+    let o = 0;
+    if (t >= a && t <= b) o = Math.min(fi ? clamp((t - a) / fi) : 1, fo ? clamp((b - t) / fo) : 1);
+    s.style.opacity = o;
+    s.style.display = o > 0 ? 'block' : 'none';
+    if (o === 0) continue;
+    for (const el of s.querySelectorAll('.a')) {
+      const i = +el.dataset.in, out = +el.dataset.out, fx = el.dataset.fx;
+      const e = ease((t - i) / 0.8), k = clamp((out - t) / 0.4);
+      el.style.opacity = t < i ? 0 : e * k;
+      let tr = '';
+      if (fx === 'up') tr = `translateY(${(1 - e) * 44}px)`;
+      else if (fx === 'left') tr = `translateX(${(1 - e) * -70}px)`;
+      else if (fx === 'pop') tr = `scale(${0.9 + 0.1 * e})`;
+      else if (fx === 'grow') { el.style.transformOrigin = 'left center'; tr = `scaleX(${e})`; }
+      el.style.transform = tr;
+    }
+  }
+  for (const p of dots) {
+    const y = ((p.y + t * p.v) % 1300) - 110;
+    const x = p.x + Math.sin(t * p.f + p.ph) * p.sw;
+    p.d.style.transform = `translate(${x}px, ${y}px)`;
+    p.d.style.opacity = p.o * (0.6 + 0.4 * Math.sin(t * 1.7 + p.ph)) * clamp(t / 1.5);
+  }
+  document.getElementById('fade').style.opacity = clamp((t - (END - 1.2)) / 1.2);
+};
+window.setTime(0);
+</script>
+</body>
+</html>
