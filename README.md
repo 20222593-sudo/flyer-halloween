@@ -27,3 +27,10 @@ Tipografías: Fraunces (título), Plus Jakarta Sans (texto), Caveat (detalle hec
 - `flyer-video-buk.png` — flyer que anuncia el video tutorial (2160 × 2700 px, formato 4:5)
 - `flyer-video-buk.pdf` — versión en PDF
 - `flyer-video-buk.html` — archivo fuente editable
+
+## Kit de campaña · Evaluación de Desempeño (`campana-evaluacion/`)
+
+- `export/carrusel-01.png` … `carrusel-06.png` — carrusel de 6 láminas (2160 × 2700 px, 4:5) y `carrusel-evaluacion-desempeno.pdf` para LinkedIn
+- `export/historia-1-falta-una-semana.png`, `historia-2-hoy-empieza.png`, `historia-3-ultimo-dia.png` — historias de cuenta regresiva (2160 × 3840 px, 9:16)
+- `export/video-evaluacion-desempeno.mp4` — video vertical de 45 s (1080 × 1920, sin audio) y `video-portada.jpg`
+- `piezas.html`, `video.html`, `campana.css` — archivos fuente editables

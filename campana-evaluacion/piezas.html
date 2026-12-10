@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Campaña Evaluación de Desempeño · Piezas</title>
+<link rel="stylesheet" href="campana.css">
+<style>
+  body { display: flex; flex-direction: column; align-items: center; gap: 60px; padding: 60px 0; }
+
+  /* Carrusel 1 · Portada */
+  #c1 .txt { position: absolute; left: 72px; right: 72px; top: 190px; }
+  #c1 .h1 { margin-top: 20px; font-size: 92px; }
+  #c1 .cal { position: absolute; left: 50%; top: 640px; width: 540px; margin-left: -270px; transform: rotate(-2deg); }
+  #c1 .cal .days { font-size: 170px; }
+  #c1 .lead { margin-top: 26px; width: 860px; }
+  #c1 .rings { position: absolute; top: -18px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 110px; z-index: 2; }
+  #c1 .rings i { width: 16px; height: 44px; border-radius: 10px; background: linear-gradient(90deg, #7F8DA3, #E6ECF3 45%, #75849A); }
+
+  /* Carrusel 2 · Qué evaluamos */
+  #c2 .txt { position: absolute; left: 72px; right: 72px; top: 170px; }
+  #c2 .h2 { margin-top: 18px; }
+  #c2 .pair { position: absolute; left: 72px; right: 72px; top: 470px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  #c2 .card { padding: 48px 40px; }
+  #c2 .pct { font-size: 120px; font-weight: 900; line-height: 1; color: var(--blue); letter-spacing: -.03em; }
+  #c2 .pct small { font-size: 60px; }
+  #c2 h3 { margin-top: 14px; font-size: 34px; font-weight: 900; }
+  #c2 .card p { margin-top: 14px; font-size: 27px; line-height: 1.45; color: var(--ink-2); }
+  #c2 .card p b { color: var(--ink); }
+  #c2 .card.alt { background: var(--blue); color: #fff; }
+  #c2 .card.alt .pct { color: var(--sky); }
+  #c2 .card.alt p { color: var(--sky-2); }
+  #c2 .card.alt p b { color: #fff; }
+  #c2 .foot { position: absolute; left: 72px; right: 72px; top: 1000px; padding: 30px 34px; border-radius: 20px; border: 2px dashed var(--sky); font-size: 25px; line-height: 1.45; color: var(--ink-2); }
+  #c2 .foot b { color: var(--blue); }
+
+  /* Carrusel 3 · Competencias */
+  #c3 .txt { position: absolute; left: 72px; right: 72px; top: 170px; }
+  #c3 .h2 { margin-top: 18px; }
+  #c3 .list { position: absolute; left: 72px; right: 72px; top: 440px; display: grid; gap: 16px; }
+  #c3 .row { display: flex; align-items: center; gap: 24px; padding: 22px 28px; background: #fff; border-radius: 20px; }
+  #c3 .row .num { width: 60px; height: 60px; font-size: 24px; }
+  #c3 .row p { font-size: 30px; font-weight: 900; }
+  #c3 .row small { margin-left: auto; font-size: 20px; font-weight: 700; color: var(--mute); white-space: nowrap; }
+
+  /* Carrusel 4 · Escala */
+  #c4 .txt { position: absolute; left: 72px; right: 72px; top: 170px; }
+  #c4 .h2 { margin-top: 18px; }
+  #c4 .scale { position: absolute; left: 72px; right: 72px; top: 440px; display: grid; gap: 14px; }
+  #c4 .lv { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 22px; padding: 20px 30px; background: #fff; border-radius: 20px; }
+  #c4 .lv b { font-size: 60px; font-weight: 900; line-height: 1; color: var(--sky); }
+  #c4 .lv p { font-size: 30px; font-weight: 900; }
+  #c4 .lv span { font-size: 22px; font-weight: 700; color: var(--blue); }
+  #c4 .lv.mid { background: var(--blue); color: #fff; }
+  #c4 .lv.mid b { color: #fff; }
+  #c4 .lv.mid span { color: var(--sky); }
+  #c4 .note { position: absolute; left: 72px; right: 72px; top: 1112px; font-size: 26px; line-height: 1.45; color: var(--ink-2); }
+  #c4 .note b { color: var(--ink); }
+
+  /* Carrusel 5 · Quién participa */
+  #c5 .txt { position: absolute; left: 72px; right: 72px; top: 170px; }
+  #c5 .h2 { margin-top: 18px; }
+  #c5 .items { position: absolute; left: 72px; right: 72px; top: 450px; display: grid; gap: 22px; }
+  #c5 .it { display: flex; gap: 28px; align-items: center; padding: 30px 34px; background: #fff; border-radius: 22px; }
+  #c5 .ic { flex: none; width: 86px; height: 86px; border-radius: 22px; display: grid; place-items: center; background: var(--sky-2); color: var(--blue); }
+  #c5 .ic svg { width: 46px; height: 46px; }
+  #c5 .it p { font-size: 28px; line-height: 1.35; color: var(--ink-2); }
+  #c5 .it p b { color: var(--ink); font-weight: 900; }
+
+  /* Carrusel 6 · Llamado a la acción */
+  #c6 .txt { position: absolute; left: 72px; right: 72px; top: 170px; }
+  #c6 .h1 { margin-top: 20px; }
+  #c6 .steps { position: absolute; left: 72px; right: 72px; top: 560px; display: grid; gap: 20px; }
+  #c6 .st { display: flex; align-items: center; gap: 26px; padding: 26px 30px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(149,201,225,.35); }
+  #c6 .st .num { width: 64px; height: 64px; font-size: 26px; background: var(--sky); color: var(--navy); }
+  #c6 .st p { font-size: 30px; line-height: 1.3; color: #E2EAF4; }
+  #c6 .st p b { color: #fff; font-weight: 900; }
+  #c6 .close { position: absolute; left: 72px; right: 72px; bottom: 80px; display: flex; align-items: center; gap: 20px; }
+  #c6 .close img { height: 60px; }
+  #c6 .close p { font-size: 34px; font-weight: 900; }
+
+  /* Historias */
+  .story .txt { position: absolute; left: 80px; right: 80px; top: 260px; }
+  .story .big { margin-top: 24px; font-size: 128px; font-weight: 900; line-height: .98; letter-spacing: -.02em; }
+  .story .lead { margin-top: 34px; font-size: 40px; }
+  .story .cal { position: absolute; left: 50%; top: 830px; width: 680px; margin-left: -340px; transform: rotate(-2deg); }
+  .story .cal .head { font-size: 26px; }
+  .story .cal .wk { font-size: 22px; }
+  .story .cal .what { font-size: 38px; }
+  .story .cal .days { font-size: 230px; }
+  .story .rings { position: absolute; top: -20px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 130px; z-index: 2; }
+  .story .rings i { width: 18px; height: 48px; border-radius: 10px; background: linear-gradient(90deg, #7F8DA3, #E6ECF3 45%, #75849A); }
+  .story .cta { position: absolute; left: 80px; right: 80px; bottom: 150px; padding: 30px 36px; border-radius: 26px; background: #fff; color: var(--ink); display: flex; align-items: center; gap: 24px; }
+  .story .cta svg { flex: none; width: 60px; height: 60px; color: var(--blue); }
+  .story .cta p { font-size: 34px; line-height: 1.3; font-weight: 700; color: var(--ink-2); }
+  .story .cta p b { color: var(--ink); font-weight: 900; }
+  .story .sign { left: 80px; bottom: 64px; color: var(--sky); }
+  .badge { display: inline-block; padding: 12px 26px; border-radius: 999px; background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- ============ CARRUSEL ============ -->
+
+<section class="piece post dark" id="c1">
+  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"><span class="count">1 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">Se viene nuestra</p>
+    <h1 class="h1">Primera Evaluación<br><span class="sky">de Desempeño</span></h1>
+    <p class="lead">Reconocemos <b>cómo vivimos nuestros valores y los resultados que alcanzamos.</b></p>
+  </div>
+  <div class="cal">
+    <div class="rings"><i></i><i></i></div>
+    <div class="head">ENERO 2027</div>
+    <div class="days">4<span>–</span>8</div>
+    <div class="wk">Lunes a viernes</div>
+    <div class="what">Evaluación en BUK</div>
+  </div>
+  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+</section>
+
+<section class="piece post" id="c2">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">2 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">¿Qué evaluamos?</p>
+    <h2 class="h2">Cómo vivimos nuestros valores <span class="blue">y los resultados que alcanzamos</span></h2>
+  </div>
+  <div class="pair">
+    <div class="card"><div class="pct">50<small>%</small></div><h3>Comportamientos</h3><p>Cómo trabajamos: <b>6 competencias y 30 comportamientos.</b></p></div>
+    <div class="card alt"><div class="pct">50<small>%</small></div><h3>KPIs</h3><p>Lo que logramos: <b>los resultados de tu rol.</b></p></div>
+  </div>
+  <p class="foot"><b>Es un piloto sin consecuencias.</b> Nos ayuda a reconocer logros, identificar oportunidades de mejora y seguir creciendo juntos.</p>
+  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+</section>
+
+<section class="piece post" id="c3">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">3 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">Nuestros valores</p>
+    <h2 class="h2">6 competencias, <span class="blue">30 comportamientos</span></h2>
+  </div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><p>Entusiasmo por el Cliente</p></div>
+    <div class="row"><span class="num">2</span><p>Soñar en Grande</p></div>
+    <div class="row"><span class="num">3</span><p>Hacer lo Correcto e Integridad</p></div>
+    <div class="row"><span class="num">4</span><p>Determinación y Pasión</p></div>
+    <div class="row"><span class="num">5</span><p>Trabajo en Equipo y Colaboración</p></div>
+    <div class="row"><span class="num">6</span><p>Iniciativa, Proactividad y Comunicación</p></div>
+  </div>
+  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+</section>
+
+<section class="piece post" id="c4">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">4 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">¿Cómo se califica?</p>
+    <h2 class="h2">Una escala <span class="blue">del 1 al 5</span></h2>
+  </div>
+  <div class="scale">
+    <div class="lv"><b>1</b><p>Insatisfecho</p><span>Raramente</span></div>
+    <div class="lv"><b>2</b><p>En Desarrollo</p><span>A veces</span></div>
+    <div class="lv mid"><b>3</b><p>Sólido / Requerido</p><span>Frecuentemente</span></div>
+    <div class="lv"><b>4</b><p>Sobresaliente</p><span>Casi siempre</span></div>
+    <div class="lv"><b>5</b><p>Excepcional / Modelo</p><span>Siempre</span></div>
+  </div>
+  <p class="note"><b>El 3 es lo esperado para tu rol.</b> Un 4 o un 5 se reserva para lo que va claramente más allá.</p>
+  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+</section>
+
+<section class="piece post" id="c5">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone"><span class="count">5 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">Ten en cuenta</p>
+    <h2 class="h2">¿Quién <span class="blue">participa?</span></h2>
+  </div>
+  <div class="items">
+    <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg></span><p>Participan quienes tienen <b>3 meses o más</b> en la empresa.</p></div>
+    <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M10 40c1.5-8 7-12 14-12s12.5 4 14 12"/></svg></span><p>Todos completamos nuestra <b>autoevaluación</b> en BUK.</p></div>
+    <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="17" r="6"/><path d="M5 38c1-6.5 5.5-10 12-10s11 3.5 12 10"/><path d="M29 28.5c1.3-.3 2.6-.5 4-.5 6.5 0 11 3.5 12 10"/></svg></span><p>Si tu jefe tiene <b>3 personas o más a cargo</b>, también lo evaluarás como líder.</p></div>
+    <div class="it"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25l7 7 14-16"/><rect x="7" y="7" width="34" height="34" rx="8"/></svg></span><p>Si lideras un equipo, <b>evalúa a cada persona</b> por separado.</p></div>
+  </div>
+  <div class="swipe">Desliza <svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M22 2l8 8-8 8"/></svg></div>
+</section>
+
+<section class="piece post dark" id="c6">
+  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+  <div class="top"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"><span class="count">6 / 6</span></div>
+  <div class="txt">
+    <p class="eyebrow">Del 4 al 8 de enero</p>
+    <h1 class="h1">Tu turno <span class="sky">en BUK</span></h1>
+    <p class="lead" style="margin-top:24px">Tres pasos para completar tu evaluación.</p>
+  </div>
+  <div class="steps">
+    <div class="st"><span class="num">1</span><p><b>Bloquea la fecha</b> del 4 al 8 de enero.</p></div>
+    <div class="st"><span class="num">2</span><p><b>Entra a BUK</b> y completa tu autoevaluación.</p></div>
+    <div class="st"><span class="num">3</span><p><b>Revisa y envía</b> antes del viernes 8.</p></div>
+  </div>
+  <div class="close"><img src="../assets/simbolo-cornerstone-blanco.png" alt=""><p>Tu evaluación nos ayuda a <span class="sky">crecer juntos</span></p></div>
+</section>
+
+<!-- ============ HISTORIAS ============ -->
+
+<section class="piece story dark" id="s1">
+  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="" style="width:900px;right:-260px;top:80px">
+  <div class="top" style="left:80px;right:80px;top:90px"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
+  <div class="txt">
+    <span class="badge">Cuenta regresiva</span>
+    <h1 class="big">Falta<br><span class="sky">1 semana</span></h1>
+    <p class="lead">para nuestra <b>Primera Evaluación de Desempeño.</b></p>
+  </div>
+  <div class="cal"><div class="rings"><i></i><i></i></div><div class="head">ENERO 2027</div><div class="days">4<span>–</span>8</div><div class="wk">Lunes a viernes</div><div class="what">Evaluación en BUK</div></div>
+  <div class="cta"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="40" height="36" rx="5"/><path d="M8 22h40M19 7v9M37 7v9"/><path d="M20 35l6 6 11-12"/></svg><p><b>Bloquea la fecha</b> en tu calendario desde hoy.</p></div>
+</section>
+
+<section class="piece story dark" id="s2">
+  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="" style="width:900px;right:-260px;top:80px">
+  <div class="top" style="left:80px;right:80px;top:90px"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
+  <div class="txt">
+    <span class="badge">Lunes 4 de enero</span>
+    <h1 class="big">¡Hoy<br><span class="sky">empieza!</span></h1>
+    <p class="lead">Ya puedes completar tu evaluación en BUK. <b>Tienes hasta el viernes 8.</b></p>
+  </div>
+  <div class="cal"><div class="rings"><i></i><i></i></div><div class="head">ENERO 2027</div><div class="days">4<span>–</span>8</div><div class="wk">Lunes a viernes</div><div class="what">Evaluación en BUK</div></div>
+  <div class="cta"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="20"/><path d="M23 19l13 9-13 9z" fill="currentColor"/></svg><p><b>Entra a BUK</b> y empieza por tu autoevaluación.</p></div>
+</section>
+
+<section class="piece story dark" id="s3">
+  <img class="mark" src="../assets/simbolo-cornerstone-blanco.png" alt="" style="width:900px;right:-260px;top:80px">
+  <div class="top" style="left:80px;right:80px;top:90px"><img src="../assets/logo-cornerstone-horizontal-blanco.png" alt="Cornerstone"></div>
+  <div class="txt">
+    <span class="badge">Viernes 8 de enero</span>
+    <h1 class="big">Último<br><span class="sky">día</span></h1>
+    <p class="lead">Hoy cierra la evaluación en BUK. <b>¿Ya enviaste la tuya?</b></p>
+  </div>
+  <div class="cal"><div class="rings"><i></i><i></i></div><div class="head">ENERO 2027</div><div class="days" style="font-size:280px">8</div><div class="wk">Viernes · último día</div><div class="what">Evaluación en BUK</div></div>
+  <div class="cta"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30l10 10 26-26"/></svg><p><b>Revisa y envía</b> tu evaluación antes de terminar el día.</p></div>
+</section>
+
+</body>
+</html>

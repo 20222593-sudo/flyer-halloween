@@ -1,0 +1,53 @@
+@font-face { font-family: "Lato"; src: url(../assets/fonts/lato-400.ttf) format("truetype"); font-weight: 400; }
+@font-face { font-family: "Lato"; src: url(../assets/fonts/lato-700.ttf) format("truetype"); font-weight: 700; }
+@font-face { font-family: "Lato"; src: url(../assets/fonts/lato-900.ttf) format("truetype"); font-weight: 900; }
+
+/* Campaña Evaluación de Desempeño · identidad Cornerstone (manual de marca + plantilla de comunicaciones) */
+:root {
+  --navy: #0D1427; --blue: #004887; --sky: #95C9E1; --sky-2: #D8E8F5; --red: #CB333B;
+  --bg: #F2F5F9; --ink: #0D1427; --ink-2: #3E4B61; --mute: #7A879A; --line: #D5DEE9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #20242c; font-family: "Lato", Arial, sans-serif; color: var(--ink); }
+
+.piece { position: relative; overflow: hidden; background: var(--bg); }
+.post { width: 1080px; height: 1350px; }
+.story { width: 1080px; height: 1920px; }
+
+.dark { color: #fff; background: linear-gradient(180deg, #0D1427 0%, #0B2244 55%, #0A3A72 100%); }
+.mark { position: absolute; right: -170px; top: -40px; width: 700px; opacity: .07; pointer-events: none; }
+.wave { position: absolute; left: 0; width: 100%; display: block; }
+
+.top { position: absolute; left: 72px; right: 72px; top: 58px; display: flex; align-items: center; justify-content: space-between; }
+.top img { height: 38px; display: block; }
+.count { font-size: 18px; font-weight: 900; letter-spacing: .16em; color: var(--mute); }
+.dark .count { color: var(--sky); }
+
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--blue); }
+.dark .eyebrow { color: var(--sky); }
+.h1 { font-size: 84px; font-weight: 900; line-height: 1.02; letter-spacing: -.01em; }
+.h2 { font-size: 64px; font-weight: 900; line-height: 1.06; letter-spacing: -.01em; }
+.sky { color: var(--sky); }
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+.lead { font-size: 26px; line-height: 1.5; color: var(--ink-2); }
+.dark .lead { color: #E2EAF4; }
+.lead b { color: var(--ink); font-weight: 900; }
+.dark .lead b { color: #fff; }
+
+.swipe { position: absolute; right: 72px; bottom: 56px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.dark .swipe { color: var(--sky); }
+.swipe svg { width: 34px; height: 20px; }
+.sign { position: absolute; left: 72px; bottom: 50px; display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; color: var(--mute); }
+.sign img { height: 36px; }
+
+/* Hoja de calendario */
+.cal { background: #fff; color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 44px -24px rgba(0,0,0,.55); text-align: center; }
+.cal .head { background: var(--red); color: #fff; padding: 36px 0 16px; font-size: 22px; font-weight: 900; letter-spacing: .26em; }
+.cal .days { font-size: 150px; font-weight: 900; line-height: 1.05; letter-spacing: -.03em; padding-top: 8px; }
+.cal .days span { color: var(--red); }
+.cal .wk { font-size: 18px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+.cal .what { margin: 16px 28px 0; padding: 16px 0 28px; border-top: 2px dashed var(--sky-2); font-size: 30px; font-weight: 900; color: var(--blue); }
+
+.card { background: #fff; border-radius: 24px; box-shadow: 0 18px 36px -24px rgba(13,20,39,.4); }
+.num { flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; }
