@@ -10,7 +10,7 @@
   html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
   .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: #fff; }
   .scene { position: absolute; inset: 0; opacity: 0; }
-  .solid { background: radial-gradient(1200px 800px at 80% 10%, rgba(0,72,135,.55), transparent 60%), linear-gradient(160deg, #0D1427 0%, #0B2244 60%, #0A3A72 100%); }
+  .solid { background: linear-gradient(90deg, rgba(13,20,39,.86) 0%, rgba(13,20,39,.66) 55%, rgba(13,20,39,.42) 100%); }
   .solid .wm { position: absolute; right: -260px; top: -160px; width: 1100px; opacity: .06; }
   .shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(0deg, rgba(13,20,39,.88), rgba(13,20,39,0)); }
   .shade-l { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: linear-gradient(90deg, rgba(13,20,39,.9), rgba(13,20,39,.55) 55%, rgba(13,20,39,0)); }
@@ -18,31 +18,31 @@
   .bug { position: absolute; left: 96px; top: 72px; height: 40px; opacity: .92; }
   .a { position: absolute; opacity: 0; will-change: transform, opacity; }
 
-  .ey { font-size: 26px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--sky); }
+  .ey { font-size: 26px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: #fff; opacity: .9; }
   .xl { font-size: 128px; font-weight: 900; line-height: 1; letter-spacing: -.015em; }
   .lg { font-size: 92px; font-weight: 900; line-height: 1.04; letter-spacing: -.01em; }
   .md { font-size: 56px; font-weight: 900; line-height: 1.1; }
-  .sky { color: var(--sky); }
+  .sky { color: #fff; }
   .rule { height: 4px; background: var(--red); border-radius: 4px; }
 
   /* Escena valores */
   .half { width: 760px; }
   .half .pct { font-size: 200px; font-weight: 900; line-height: .9; letter-spacing: -.03em; color: #fff; }
-  .half .pct small { font-size: 96px; color: var(--sky); }
+  .half .pct small { font-size: 96px; color: #fff; }
   .half h3 { margin-top: 18px; font-size: 48px; font-weight: 900; }
-  .half p { margin-top: 10px; font-size: 32px; color: #C9D6E6; }
+  .half p { margin-top: 10px; font-size: 32px; color: #fff; opacity: .9; }
   .half .trk { margin-top: 26px; height: 14px; border-radius: 14px; background: rgba(255,255,255,.14); overflow: hidden; }
-  .half .trk i { display: block; height: 100%; width: 0; background: var(--sky); border-radius: 14px; }
+  .half .trk i { display: block; height: 100%; width: 0; background: #fff; border-radius: 14px; }
 
   /* Competencias */
-  .cards { position: absolute; left: 140px; right: 140px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .cc { position: relative; padding: 34px 36px; border-radius: 24px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(149,201,225,.32); opacity: 0; }
-  .cc b { display: block; font-size: 30px; font-weight: 900; color: var(--sky); }
+  .cards { position: absolute; left: 140px; right: 140px; top: 460px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .cc { position: relative; padding: 34px 36px; border-radius: 24px; background: rgba(13,20,39,.45); border: 1.5px solid rgba(255,255,255,.28); opacity: 0; backdrop-filter: blur(6px); }
+  .cc b { display: block; font-size: 30px; font-weight: 900; color: #fff; opacity: .85; }
   .cc p { margin-top: 10px; font-size: 38px; font-weight: 900; line-height: 1.15; }
 
   /* Tres miradas */
   .mir { display: flex; align-items: center; gap: 28px; }
-  .mir .ic { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; background: rgba(149,201,225,.18); border: 1.5px solid rgba(149,201,225,.5); }
+  .mir .ic { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.5); }
   .mir .ic svg { width: 52px; height: 52px; color: #fff; }
   .mir p { font-size: 50px; font-weight: 900; }
 
@@ -58,7 +58,7 @@
   .lt .d { background: var(--red); padding: 26px 36px; font-size: 52px; font-weight: 900; line-height: 1; display: flex; align-items: center; }
   .lt .t { background: rgba(13,20,39,.86); padding: 22px 40px; }
   .lt .t b { display: block; font-size: 48px; font-weight: 900; }
-  .lt .t span { display: block; margin-top: 6px; font-size: 28px; color: var(--sky); font-weight: 700; letter-spacing: .04em; }
+  .lt .t span { display: block; margin-top: 6px; font-size: 28px; color: #fff; opacity: .88; font-weight: 700; letter-spacing: .04em; }
 
   .center { text-align: center; }
   .endlogo { width: 620px; }
@@ -80,7 +80,7 @@
 
   <!-- B · Título -->
   <div class="scene solid" data-s="12.3" data-e="17.4">
-    <img class="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="" id="wm1">
+    <div class="vign"></div><img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
     <p class="a ey" data-in="12.7" data-out="17.4" data-fx="up" style="left:140px;top:330px">Un paso importante</p>
     <p class="a xl" data-in="14.9" data-out="17.4" data-fx="up" style="left:140px;top:410px">Primera Evaluación</p>
     <p class="a xl sky" data-in="15.8" data-out="17.4" data-fx="up" style="left:140px;top:545px">de Desempeño</p>
@@ -89,17 +89,17 @@
 
   <!-- C · Valores y resultados -->
   <div class="scene solid" data-s="17.4" data-e="23.6">
-    <img class="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-    <p class="a ey" data-in="17.6" data-out="23.6" data-fx="up" style="left:140px;top:150px">Lo que reconocemos</p>
-    <div class="a half" data-in="19.4" data-out="23.6" data-fx="up" style="left:140px;top:300px"><div class="pct">50<small>%</small></div><h3>Comportamientos</h3><p>Cómo vivimos nuestros valores</p><div class="trk"><i class="grow" data-in="19.8" data-w="100"></i></div></div>
-    <div class="a half" data-in="21.5" data-out="23.6" data-fx="up" style="left:1020px;top:300px"><div class="pct">50<small>%</small></div><h3>KPIs</h3><p>Los resultados que alcanzamos</p><div class="trk"><i class="grow" data-in="21.9" data-w="100"></i></div></div>
+    <div class="vign"></div><img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="17.6" data-out="23.6" data-fx="up" style="left:140px;top:210px">Lo que reconocemos</p>
+    <div class="a half" data-in="19.4" data-out="23.6" data-fx="up" style="left:140px;top:360px"><div class="pct">50<small>%</small></div><h3>Comportamientos</h3><p>Cómo vivimos nuestros valores</p><div class="trk"><i class="grow" data-in="19.8" data-w="100"></i></div></div>
+    <div class="a half" data-in="21.5" data-out="23.6" data-fx="up" style="left:1020px;top:360px"><div class="pct">50<small>%</small></div><h3>KPIs</h3><p>Los resultados que alcanzamos</p><div class="trk"><i class="grow" data-in="21.9" data-w="100"></i></div></div>
   </div>
 
   <!-- D · Competencias -->
   <div class="scene solid" data-s="23.6" data-e="35.9">
-    <img class="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-    <p class="a ey" data-in="23.8" data-out="35.9" data-fx="up" style="left:140px;top:130px">Nuestros valores</p>
-    <p class="a lg" data-in="24.0" data-out="35.9" data-fx="up" style="left:140px;top:190px">6 competencias <span class="sky">que nos definen</span></p>
+    <div class="vign"></div><img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="23.8" data-out="35.9" data-fx="up" style="left:140px;top:190px">Nuestros valores</p>
+    <p class="a lg" data-in="24.0" data-out="35.9" data-fx="up" style="left:140px;top:250px">6 competencias <span class="sky">que nos definen</span></p>
     <div class="cards">
       <div class="cc a2" data-in="26.1"><b>01</b><p>Entusiasmo por el Cliente</p></div>
       <div class="cc a2" data-in="28.0"><b>02</b><p>Soñar en Grande</p></div>
@@ -122,10 +122,11 @@
 
   <!-- F · Fecha -->
   <div class="scene solid" data-s="41.6" data-e="45.7">
-    <img class="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
-    <p class="a ey" data-in="41.8" data-out="45.7" data-fx="up" style="left:140px;top:380px">Evaluación en BUK</p>
-    <p class="a lg" data-in="42.1" data-out="45.7" data-fx="up" style="left:140px;top:450px">Del 4 al 8<br><span class="sky">de enero</span></p>
-    <div class="a bigcal" data-in="41.9" data-out="45.7" data-fx="drop" style="left:1020px;top:170px"><div class="head">ENERO 2027</div><div class="days">4<span>–</span>8</div><div class="what">Evaluación en BUK</div></div>
+    <div class="vign"></div><img class="bug" src="../assets/logo-cornerstone-horizontal-blanco.png" alt="">
+    <p class="a ey" data-in="41.8" data-out="45.7" data-fx="up" style="left:140px;top:330px">Evaluación en BUK</p>
+    <p class="a" data-in="42.0" data-out="45.7" data-fx="up" style="left:132px;top:390px;font-size:250px;font-weight:900;line-height:1;letter-spacing:-.04em">4 – 8</p>
+    <p class="a lg" data-in="42.4" data-out="45.7" data-fx="up" style="left:140px;top:650px">de enero</p>
+    <div class="a rule" data-in="42.8" data-out="45.7" data-fx="grow" style="left:140px;top:780px;width:220px"></div>
   </div>
 
   <!-- G · Feedback (sobre toma B4) -->
@@ -143,8 +144,7 @@
   </div>
 
   <!-- I · Cierre -->
-  <div class="scene solid" data-s="57.6" data-e="63.5" data-fo="0">
-    <img class="wm" src="../assets/simbolo-cornerstone-blanco.png" alt="">
+  <div class="scene solid" data-s="57.6" data-e="63.5" data-fo="0" style="background:rgba(13,20,39,.72)">
     <img class="a endlogo" data-in="57.9" data-out="64" data-fx="pop" src="../assets/logo-cornerstone-vertical-blanco.png" alt="Cornerstone" style="left:650px;top:220px">
     <div class="a rule" data-in="58.6" data-out="64" data-fx="grow" style="left:900px;top:560px;width:120px"></div>
     <p class="a md center" data-in="58.8" data-out="64" data-fx="up" style="left:0;right:0;top:610px">Primera Evaluación de Desempeño</p>
