@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comunicado de Navidad Cornerstone</title>
+<style>
+  /* 1250 × 952 · plantilla de comunicado interno en versión navideña */
+  @font-face { font-family: 'Inter'; src: url('../../assets/fonts/inter-400.woff2'); font-weight: 400; }
+  @font-face { font-family: 'Inter'; src: url('../../assets/fonts/inter-700.woff2'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url('../../assets/fonts/inter-800.woff2'); font-weight: 800; }
+  :root { --blue: #0B4C86; --red: #D2353F; --ink: #111827; --sky: #DCEAF6; --gold: #D2B06E; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1250px; height: 952px; overflow: hidden; background: #fff; }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); }
+  .page { position: relative; width: 1250px; height: 952px; overflow: hidden; background: #fff; }
+
+  /* Fondo azul de la plantilla */
+  .bg { position: absolute; left: 0; right: 0; top: 40px; bottom: 0;
+    background: linear-gradient(160deg, #1F3D63 0%, #1A588E 45%, #164F82 70%, #1D3E5E 100%); }
+  .snow { position: absolute; border-radius: 50%; background: #fff; }
+  .flake { position: absolute; color: rgba(255,255,255,.22); }
+
+  /* Ramas navideñas en las esquinas superiores */
+  .rama { position: absolute; top: 40px; height: 150px; width: 470px; background: url('../../assets/navidad/ramas-navidad.png') no-repeat; background-size: 940px auto; }
+  .rama.izq { left: -40px; background-position: 0 -10px; }
+  .rama.der { right: -40px; background-position: -470px -10px; }
+
+  /* Pestaña con el logo */
+  .tab { position: absolute; left: 372px; width: 506px; top: 0; height: 92px; background: #fff;
+    clip-path: polygon(0 0, 100% 0, 97% 72%, 94.5% 92%, 91% 100%, 9% 100%, 5.5% 92%, 3% 72%); }
+  .logo { position: absolute; left: 413px; top: 21px; height: 52px; }
+  .gorro { position: absolute; left: 401px; top: -3px; width: 47px; transform: rotate(-20deg); transform-origin: 50% 80%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)); }
+
+  /* Tarjeta blanca */
+  .card { position: absolute; left: 56px; top: 138px; right: 55px; bottom: 55px; background: #fff;
+    border-radius: 96px 6px 96px 6px; }
+  .txt { position: absolute; left: 148px; top: 186px; width: 950px; }
+  .txt h1 { font-size: 36px; font-weight: 800; color: var(--blue); letter-spacing: -.01em; margin-bottom: 18px; }
+  .txt p { font-size: 24px; line-height: 1.4; margin-bottom: 16px; }
+  .txt .b { color: var(--blue); font-weight: 700; }
+  .txt .firma { margin-top: 2px; }
+
+  /* Ícono del árbol (como en la plantilla) */
+  .arbol { position: absolute; right: 145px; bottom: 112px; width: 164px; height: 164px; border-radius: 50%; background: var(--sky); }
+  .arbol svg { position: absolute; inset: 0; }
+
+  /* Guirnalda de luces sobre la tarjeta */
+  .luces { position: absolute; left: 150px; right: 150px; top: 134px; height: 40px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg" id="bg"></div>
+  <div class="rama izq"></div>
+  <div class="rama der"></div>
+
+  <div class="card"></div>
+
+  <svg class="luces" viewBox="0 0 950 40" preserveAspectRatio="none" id="luces"></svg>
+
+  <div class="tab"></div>
+  <img class="logo" src="../../assets/logo-cornerstone-horizontal.png" alt="Cornerstone">
+  <!-- Gorrito de Navidad sobre el símbolo -->
+  <svg class="gorro" viewBox="0 0 120 110">
+    <path d="M14 86 C22 52 44 22 78 12 C96 8 108 20 104 40 C101 52 96 60 98 70 C70 64 40 72 14 86z" fill="#D2353F"/>
+    <path d="M78 12 C96 8 108 20 104 40 C101 52 96 60 98 70 C92 52 90 34 78 12z" fill="#A9232D" opacity=".55"/>
+    <path d="M8 82 C40 64 76 60 104 68 C110 70 112 80 106 86 C76 78 42 82 14 98 C6 100 2 88 8 82z" fill="#fff"/>
+    <circle cx="104" cy="72" r="13" fill="#fff"/>
+  </svg>
+
+  <div class="txt">
+    <h1>Querido equipo,</h1>
+    <p>Espero que estén muy bien. Estoy seguro de que muchos ya se están preparando para una noche tan especial como la Navidad.</p>
+    <p>Es una noche para compartir en familia, para dar, para agradecer, para volver a conectar y también para perdonar.</p>
+    <p>Quiero aprovechar este mensaje para darles las gracias. Valoro mucho el esfuerzo, la determinación y la pasión que cada uno de ustedes le ha puesto a Cornerstone este año. Me da mucho orgullo lo que estamos construyendo juntos y ver cómo cada uno, desde su rol, hace realidad nuestro propósito: <span class="b">impactar positivamente en la vida de las personas para trascender.</span></p>
+    <p class="b">Que tengan una linda Navidad y que disfruten esta noche con las personas que más quieren.</p>
+    <p class="firma">Un abrazo grande,<br><b>Diego</b></p>
+  </div>
+
+  <div class="arbol">
+    <svg viewBox="0 0 164 164">
+      <g fill="#0B4C86">
+        <path d="M82 40 L104 72 H94 L116 102 H104 L128 130 H36 L60 102 H48 L70 72 H60 Z"/>
+        <rect x="76" y="130" width="12" height="12" rx="2"/>
+        <path d="M34 50l2.4 6.6L43 59l-6.6 2.4L34 68l-2.4-6.6L25 59l6.6-2.4z"/>
+        <path d="M136 62l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z"/>
+      </g>
+      <path d="M82 28l3.5 7.4 8.1 1-6 5.6 1.6 8-7.2-4-7.2 4 1.6-8-6-5.6 8.1-1z" fill="#D2353F"/>
+      <g fill="#fff"><circle cx="80" cy="66" r="3"/><circle cx="92" cy="86" r="3"/><circle cx="70" cy="94" r="3"/><circle cx="98" cy="110" r="3"/><circle cx="64" cy="118" r="3"/><circle cx="86" cy="120" r="3"/></g>
+      <g fill="none" stroke="#0B4C86" stroke-width="1.8"><circle cx="40" cy="96" r="3.5"/><circle cx="130" cy="100" r="3.5"/></g>
+    </svg>
+  </div>
+</div>
+<script>
+  // Nieve suave y copos sobre el fondo azul (deterministas)
+  const bg = document.getElementById('bg'); let seed = 5;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 140; i++) {
+    const d = document.createElement('div'); d.className = 'snow';
+    const s = 2 + rnd() * 5; d.style.width = d.style.height = s + 'px';
+    d.style.left = rnd() * 1250 + 'px'; d.style.top = rnd() * 912 + 'px'; d.style.opacity = .15 + rnd() * .45;
+    bg.appendChild(d);
+  }
+  const flake = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>';
+  [[18,300,40],[10,520,30],[24,760,46],[1192,330,38],[1208,560,30],[1180,800,44],[300,905,26],[900,910,28]].forEach(([x,y,s]) => {
+    const f = document.createElement('div'); f.className = 'flake'; f.innerHTML = flake;
+    f.style.left = x + 'px'; f.style.top = (y - 40) + 'px'; f.style.width = f.style.height = s + 'px'; bg.appendChild(f);
+  });
+  // Guirnalda de luces colgando en el borde superior de la tarjeta
+  const L = document.getElementById('luces'); const cols = ['#D2353F', '#D2B06E', '#0B4C86', '#2E8B57'];
+  let h = '<path d="M0 4 Q 118.75 30 237.5 4 T 475 4 T 712.5 4 T 950 4" fill="none" stroke="#2A3B55" stroke-width="1.6"/>';
+  for (let i = 0; i < 24; i++) {
+    const x = 20 + i * (910 / 23); const seg = (x % 237.5) / 237.5; const y = 4 + 26 * 4 * seg * (1 - seg) * 0.5 + 2;
+    h += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2.5" y="0" width="5" height="4" fill="#2A3B55"/><ellipse cx="0" cy="10" rx="4.2" ry="6.5" fill="${cols[i % 4]}"/><ellipse cx="-1.3" cy="8" rx="1.3" ry="2.2" fill="#fff" opacity=".55"/></g>`;
+  }
+  L.innerHTML = h;
+</script>
+</body>
+</html>
