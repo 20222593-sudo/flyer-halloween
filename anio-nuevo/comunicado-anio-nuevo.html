@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comunicado de Año Nuevo Cornerstone</title>
+<style>
+  /* 1250 × 952 · plantilla de comunicado interno en versión Año Nuevo */
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/inter-400.woff2'); font-weight: 400; }
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/inter-700.woff2'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/inter-800.woff2'); font-weight: 800; }
+  :root { --blue: #0B4C86; --red: #D2353F; --ink: #111827; --sky: #DCEAF6; --gold: #D9B56C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1250px; height: 952px; overflow: hidden; background: #fff; }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); }
+  .page { position: relative; width: 1250px; height: 952px; overflow: hidden; background: #fff; }
+
+  /* Fondo azul de la plantilla */
+  .bg { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; overflow: hidden;
+    background: linear-gradient(160deg, #1F3D63 0%, #1A588E 45%, #164F82 70%, #1D3E5E 100%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(30px); }
+  #fx { position: absolute; left: 0; top: 0; width: 1250px; height: 952px; }
+
+  /* Pestaña con el logo (sin cambios de marca) */
+  .tab { position: absolute; left: 372px; width: 506px; top: 0; height: 92px; background: #fff;
+    clip-path: polygon(0 0, 100% 0, 97% 72%, 94.5% 92%, 91% 100%, 9% 100%, 5.5% 92%, 3% 72%); }
+  .logo { position: absolute; left: 413px; top: 21px; height: 52px; }
+
+  /* Tarjeta blanca */
+  .card { position: absolute; left: 56px; top: 138px; right: 55px; bottom: 55px; background: #fff;
+    border-radius: 96px 6px 96px 6px; }
+  .txt { position: absolute; left: 148px; top: 186px; width: 960px; }
+  .txt h1 { font-size: 36px; font-weight: 800; color: var(--blue); letter-spacing: -.01em; margin-bottom: 18px; }
+  .txt p { font-size: 24px; line-height: 1.4; margin-bottom: 16px; }
+  .txt .b { color: var(--blue); font-weight: 700; }
+  .txt h2 { font-size: 30px; font-weight: 800; color: var(--blue); margin: 4px 0 16px; }
+
+  /* Ícono de la plantilla: fuegos artificiales y 2027 */
+  .icono { position: absolute; right: 145px; bottom: 112px; width: 164px; height: 164px; border-radius: 50%; background: var(--sky); }
+  .icono svg { position: absolute; inset: 0; }
+  #confcard { position: absolute; left: 0; top: 0; width: 1250px; height: 952px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg">
+    <div class="glow" style="left:-60px;top:20px;width:340px;height:260px;background:rgba(217,181,108,.20)"></div>
+    <div class="glow" style="right:-60px;top:10px;width:340px;height:260px;background:rgba(120,180,235,.20)"></div>
+  </div>
+  <svg id="fx" viewBox="0 0 1250 952"></svg>
+
+  <div class="card"></div>
+  <svg id="confcard" viewBox="0 0 1250 952"></svg>
+
+  <div class="tab"></div>
+  <img class="logo" src="../assets/logo-cornerstone-horizontal.png" alt="Cornerstone">
+
+  <div class="txt">
+    <h1>Querido equipo,</h1>
+    <p>Espero estén bien. Estoy seguro de que muchos ya se están preparando para esta noche. Año Nuevo es un momento para pasarla bien, conectar con las personas que más queremos y celebrar todo lo construido en el año que se va.</p>
+    <p>También es valioso mirar lo que no salió como esperábamos. Muchas veces aprendemos más de los fracasos que de las victorias. Aprender a hacer las cosas de otra manera también es motivo de orgullo.</p>
+    <p>Este 2027 será un año retador. Los espero la semana del 4 de enero para iniciar juntos el camino a nuestra visión: <span class="b">convertirnos en la firma de gestión del talento más prestigiosa de Las Américas.</span></p>
+    <h2>¡Feliz 2027! ¡Enjoy!</h2>
+    <p>Un abrazo grande,<br><b>Diego</b></p>
+  </div>
+
+  <div class="icono"><svg viewBox="0 0 164 164" id="ico"></svg></div>
+</div>
+<script>
+  let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const C = { gold: '#D9B56C', gold2: '#F1D9A2', red: '#E2464F', sky: '#A9CDEB', white: '#FFFFFF', blue: '#0B4C86' };
+
+  // Fuego artificial: rayos desde el centro con chispas en las puntas
+  function burst(cx, cy, r, color, n, w = 2.4, tip = color, rot = 0) {
+    let s = `<g stroke="${color}" stroke-width="${w}" stroke-linecap="round" fill="${tip}">`;
+    for (let i = 0; i < n; i++) {
+      const a = rot + i * 2 * Math.PI / n, r0 = r * (0.28 + 0.06 * (i % 2)), r1 = r * (i % 2 ? 0.78 : 1);
+      const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
+      s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`;
+      s += `<circle cx="${(cx + Math.cos(a) * (r1 + w * 2.2)).toFixed(1)}" cy="${(cy + Math.sin(a) * (r1 + w * 2.2)).toFixed(1)}" r="${(w * 0.75).toFixed(1)}" stroke="none"/>`;
+    }
+    return s + `</g><circle cx="${cx}" cy="${cy}" r="${w * 1.3}" fill="${tip}"/>`;
+  }
+  // Destello de cuatro puntas
+  const star = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s / 20})" fill="${c}" d="M0-20C1.2-7 7-1.2 20 0 7 1.2 1.2 7 0 20-1.2 7-7 1.2-20 0-7-1.2-1.2-7 0-20z"/>`;
+  // Estela de cohete
+  const trail = (x0, y0, x1, y1, c) => `<path d="M${x0} ${y0} Q ${(x0 + x1) / 2 + 18} ${(y0 + y1) / 2} ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/>`;
+
+  let fx = '';
+  // Esquina superior izquierda
+  fx += burst(150, 92, 62, C.gold, 16, 2.6, C.gold2);
+  fx += burst(282, 70, 30, C.red, 12, 2, C.red, .2);
+  fx += burst(58, 172, 26, C.sky, 10, 1.8, C.white, .3);
+  fx += trail(120, 300, 148, 165, C.gold2);
+  // Esquina superior derecha
+  fx += burst(1098, 88, 60, C.sky, 16, 2.6, C.white, .1);
+  fx += burst(968, 66, 30, C.gold, 12, 2, C.gold2, .25);
+  fx += burst(1196, 176, 26, C.red, 10, 1.8, C.red);
+  fx += trail(1128, 300, 1100, 160, C.white);
+  // Laterales e inferior
+  fx += burst(26, 520, 20, C.gold, 10, 1.6, C.gold2);
+  fx += burst(1224, 600, 20, C.sky, 10, 1.6, C.white);
+  fx += burst(170, 930, 18, C.red, 10, 1.5, C.red);
+  fx += burst(1050, 932, 18, C.gold, 10, 1.5, C.gold2);
+  [[330, 118, 9, C.white], [238, 128, 6, C.gold2], [920, 118, 9, C.white], [1020, 130, 6, C.gold2], [32, 330, 7, C.gold2],
+   [1220, 400, 8, C.white], [24, 760, 7, C.white], [1226, 820, 7, C.gold2], [620, 922, 7, C.white], [400, 930, 5, C.gold2], [820, 926, 5, C.white]]
+    .forEach(([x, y, s, c]) => fx += star(x, y, s, c));
+  // Confeti sobre el fondo azul (fuera de la tarjeta y la pestaña)
+  const cols = [C.gold, C.red, C.sky, C.white, C.gold2];
+  const inCard = (x, y) => (x > 48 && x < 1203 && y > 130 && y < 905) || (x > 360 && x < 890 && y < 100);
+  let n = 0;
+  while (n < 120) {
+    const x = rnd() * 1250, y = 44 + rnd() * 900;
+    if (inCard(x, y)) continue;
+    const c = cols[Math.floor(rnd() * cols.length)], r = rnd() * 180, o = .55 + rnd() * .45;
+    fx += rnd() < .55
+      ? `<rect x="${(x - 4).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="8" height="4" rx="1" fill="${c}" opacity="${o.toFixed(2)}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+      : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5 + rnd() * 2).toFixed(1)}" fill="${c}" opacity="${o.toFixed(2)}"/>`;
+    n++;
+  }
+  document.getElementById('fx').innerHTML = `<defs><clipPath id="azul"><rect x="0" y="40" width="1250" height="912"/></clipPath></defs><g clip-path="url(#azul)">${fx}</g>`;
+
+  // Un poco de confeti cayendo sobre el borde superior de la tarjeta
+  let cc = ''; seed = 21;
+  for (let i = 0; i < 34; i++) {
+    const x = 170 + rnd() * 910, y = 146 + rnd() * 26, c = [C.gold, C.red, '#6FA8DC', C.gold][i % 4], r = rnd() * 180;
+    cc += i % 3 ? `<rect x="${(x - 4).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="9" height="4" rx="1" fill="${c}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+                : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${c}"/>`;
+  }
+  // Serpentinas en las esquinas de la tarjeta
+  cc += `<path d="M1080 150 c 14 10 30 4 34 18 s -22 20 -10 32 s 30 2 34 18" fill="none" stroke="${C.gold}" stroke-width="3.2" stroke-linecap="round"/>`;
+  cc += `<path d="M1150 148 c 10 12 26 8 28 22 s -16 18 -4 28" fill="none" stroke="${C.red}" stroke-width="3" stroke-linecap="round"/>`;
+  document.getElementById('confcard').innerHTML = cc;
+
+  // Ícono: fuegos artificiales y 2027
+  let ic = burst(70, 60, 30, C.blue, 12, 2.6, C.blue);
+  ic += burst(110, 78, 17, C.red, 10, 2, C.red, .2);
+  ic += star(34, 44, 7, C.blue) + star(128, 40, 6, C.blue) + star(42, 98, 5, '#C9A55E');
+  ic += `<path d="M54 120 q 8 -10 0 -20 t 0 -20" fill="none" stroke="#7FA7CF" stroke-width="2" stroke-linecap="round"/>`;
+  ic += `<text x="82" y="134" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="${C.blue}" letter-spacing="1">2027</text>`;
+  document.getElementById('ico').innerHTML = ic;
+</script>
+</body>
+</html>
